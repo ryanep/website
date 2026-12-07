@@ -1,0 +1,25 @@
+[general]
+host = "::"
+port = 80
+root = "/public"
+page404 = "/public/404.html"
+compression = false
+compression-static = true
+cache-control-headers = true
+security-headers = true
+
+[[advanced.headers]]
+source = "/**"
+headers.Content-Security-Policy = "default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; font-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
+
+[[advanced.headers]]
+source = "/**/*.{html,xml,txt,ico,webmanifest}"
+headers.Cache-Control = "no-cache"
+
+[[advanced.headers]]
+source = "/**/"
+headers.Cache-Control = "no-cache"
+
+[[advanced.headers]]
+source = "/blog/rss.xml"
+headers.Content-Type = "application/rss+xml; charset=utf-8"
