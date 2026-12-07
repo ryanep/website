@@ -19,9 +19,13 @@ RUN --mount=type=secret,id=contentful_graphql_endpoint,env=CONTENTFUL_GRAPHQL_EN
 
 RUN node scripts/compress-assets.mjs
 
+# CI supplies the already built site through a named build context.
+FROM scratch AS static-assets
+COPY --from=builder /app/dist/ /
+
 FROM joseluisq/static-web-server:2.44.3@sha256:ccf2d666ffe5f8ef2ec96bc40f07757605998c04b78f7d8fdb98a584dd4f5717
 
-COPY --from=builder /app/dist /public
+COPY --from=static-assets / /public
 COPY sws.toml /sws.toml
 
 USER 65532:65532

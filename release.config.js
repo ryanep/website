@@ -8,9 +8,7 @@ const releaseConfig = {
       "@codedependant/semantic-release-docker",
       {
         dockerBuildFlags: {
-          no_cache_filter: "builder",
-          secret:
-            "id=contentful_graphql_endpoint,env=CONTENTFUL_GRAPHQL_ENDPOINT",
+          build_context: "static-assets=./dist",
         },
         dockerFile: "dockerfile",
         dockerRegistry: process.env.DOCKER_REGISTRY,
