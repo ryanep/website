@@ -19,6 +19,8 @@ const { content, name, publishedAt } = parseUses(
     <div class="mb-8 font-medium">
       <Markdown source={t("uses.lastPublished", { date: publishedAt })} />
     </div>
-    <div class="mb-8 max-w-3xl"><Markdown source={content} /></div>
+    <div class="mb-8 max-w-3xl">
+      <Markdown source={content} />
+    </div>
   </main>
 </ContentLayout>

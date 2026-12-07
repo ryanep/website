@@ -14,16 +14,14 @@ const blogPosts = await getBlogPosts();
   <main id="main" tabindex="-1">
     <h1 class="mb-8 text-4xl font-black">Blog</h1>
     <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
-      {
-        blogPosts.map((post) => (
-          <BlogPostCard
-            name={post.name}
-            summary={post.summary}
-            thumbnail={post.thumbnail}
-            url={post.url}
-          />
-        ))
-      }
+      {blogPosts.map((post) => (
+        <BlogPostCard
+          name={post.name}
+          summary={post.summary}
+          thumbnail={post.thumbnail}
+          url={post.url}
+        />
+      ))}
     </div>
   </main>
 </ContentLayout>

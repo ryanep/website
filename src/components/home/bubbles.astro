@@ -8,29 +8,27 @@ const bubbles = generateBubbles(14);
   aria-hidden="true"
   class="pointer-events-none absolute inset-0 overflow-hidden"
 >
-  {
-    bubbles.map((bubble) => (
+  {bubbles.map((bubble) => (
+    <div
+      class:list={["bubble absolute", bubble.id > 6 && "hidden md:block"]}
+      style={{
+        "left": `${bubble.left}%`,
+        "top": `${bubble.top}%`,
+        "--x": `${(bubble.left - 50) * 1.8}px`,
+        "--y": `${(bubble.top - 50) * 1.8}px`,
+      }}
+    >
       <div
-        class:list={["bubble absolute", bubble.id > 6 && "hidden md:block"]}
+        class="drift size-16 rounded-sm bg-black opacity-10"
         style={{
-          "left": `${bubble.left}%`,
-          "top": `${bubble.top}%`,
-          "--x": `${(bubble.left - 50) * 1.8}px`,
-          "--y": `${(bubble.top - 50) * 1.8}px`,
+          "--drift": `${8 + bubble.size * 2}px`,
+          "--duration": `${9 + (bubble.id % 5) * 2}s`,
+          "--scale": 0.8 + bubble.size * 0.06,
+          "--direction": bubble.id % 2 ? -1 : 1,
         }}
-      >
-        <div
-          class="drift size-16 rounded-sm bg-black opacity-10"
-          style={{
-            "--drift": `${8 + bubble.size * 2}px`,
-            "--duration": `${9 + (bubble.id % 5) * 2}s`,
-            "--scale": 0.8 + bubble.size * 0.06,
-            "--direction": bubble.id % 2 ? -1 : 1,
-          }}
-        />
-      </div>
-    ))
-  }
+      />
+    </div>
+  ))}
 </div>
 <style>
   .drift {

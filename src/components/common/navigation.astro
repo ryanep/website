@@ -11,17 +11,15 @@ const { links } = Astro.props;
 
 <nav class="h-full">
   <ul class="flex h-full gap-8">
-    {
-      links.map((link) => (
-        <li>
-          <a
-            class="flex h-full items-center text-base font-bold text-white no-underline transition-colors hover:underline"
-            href={link.url}
-          >
-            {link.title}
-          </a>
-        </li>
-      ))
-    }
+    {links.map((link) => (
+      <li>
+        <a
+          class="flex h-full items-center text-base font-bold text-white no-underline transition-colors hover:underline"
+          href={link.url}
+        >
+          {link.title}
+        </a>
+      </li>
+    ))}
   </ul>
 </nav>

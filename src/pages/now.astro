@@ -19,6 +19,8 @@ const { content, name, publishedAt } = parseNow(
     <div class="mb-8 font-medium">
       <Markdown source={t("now.lastPublished", { date: publishedAt })} />
     </div>
-    <div class="mb-8 max-w-3xl"><Markdown source={content} /></div>
+    <div class="mb-8 max-w-3xl">
+      <Markdown source={content} />
+    </div>
   </main>
 </ContentLayout>

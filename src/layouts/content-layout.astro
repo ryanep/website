@@ -9,6 +9,8 @@ type Props = ComponentProps<typeof BaseLayout>;
 
 <BaseLayout {...Astro.props}>
   <Header isNavEnabled isWithBackground />
-  <Wrap className="w-full grow py-16"><slot /></Wrap>
+  <Wrap className="w-full grow py-16">
+    <slot />
+  </Wrap>
   <Footer />
 </BaseLayout>

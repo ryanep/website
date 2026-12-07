@@ -44,19 +44,17 @@ const responsive =
     : undefined;
 ---
 
-{
-  url && (
-    <img
-      alt={alt}
-      class={className}
-      src={optimized}
-      width={width}
-      height={height}
-      srcset={responsive}
-      sizes={responsive ? (sizes ?? `${width}px`) : undefined}
-      loading={priority ? "eager" : "lazy"}
-      fetchpriority={priority ? "high" : undefined}
-      decoding="async"
-    />
-  )
-}
+{url && (
+  <img
+    alt={alt}
+    class={className}
+    src={optimized}
+    width={width}
+    height={height}
+    srcset={responsive}
+    sizes={responsive ? (sizes ?? `${width}px`) : undefined}
+    loading={priority ? "eager" : "lazy"}
+    fetchpriority={priority ? "high" : undefined}
+    decoding="async"
+  />
+)}

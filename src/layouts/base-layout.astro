@@ -21,22 +21,20 @@ const pageTitle =
 <html lang={language}>
   <head>
     <BaseHead title={pageTitle} {...metadata} />
-    {
-      jsonLd && (
-        <script
-          type="application/ld+json"
-          set:html={JSON.stringify(jsonLd).replace(/</gv, "\\u003c")}
-        />
-      )
-    }
+    {jsonLd && (
+      <script
+        type="application/ld+json"
+        set:html={JSON.stringify(jsonLd).replace(/</gv, "\\u003c")}
+      />
+    )}
   </head>
-  <body
-    class="flex min-h-dvh flex-col bg-white text-neutral-700 antialiased dark:bg-black dark:text-neutral-300"
-  >
+  <body class="flex min-h-dvh flex-col bg-white text-neutral-700 antialiased dark:bg-black dark:text-neutral-300">
     <a
       class="absolute -left-full top-4 z-50 rounded-md bg-primary px-4 py-2 text-white no-underline focus:left-4"
-      href="#main">Skip to content</a
+      href="#main"
     >
+      Skip to content
+    </a>
     <slot />
   </body>
 </html>

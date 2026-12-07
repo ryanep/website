@@ -6,9 +6,7 @@ import { getCurrentYear } from "@/lib/date";
 const year = getCurrentYear();
 ---
 
-<footer
-  class="bg-primary py-5 text-center text-sm font-medium text-white transition-colors md:text-left dark:bg-primary-dark"
->
+<footer class="bg-primary py-5 text-center text-sm font-medium text-white transition-colors md:text-left dark:bg-primary-dark">
   <Wrap>
     <div class="flex flex-col gap-4 md:flex-row">
       {t("footer.copyright", { year })}
