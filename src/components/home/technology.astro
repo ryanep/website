@@ -1,5 +1,5 @@
 ---
-import { Heading, Image, Section, Spacer, Wrap } from "@/components/ui";
+import { Heading, Icon, Section, Spacer, Wrap } from "@/components/ui";
 
 interface Props {
   readonly description: string;
@@ -9,6 +9,7 @@ interface Props {
     icon: {
       alt: string;
       height: number;
+      href?: string;
       url: string;
       width: number;
     };
@@ -37,10 +38,11 @@ const { description, heading, items } = Astro.props;
             style={{ backgroundColor: item.colour }}
             type="button"
           >
-            <Image
+            <Icon
               alt={item.icon.alt}
               class="size-auto max-w-8 max-h-8"
               height={item.icon.height}
+              href={item.icon.href}
               src={item.icon.url}
               width={item.icon.width}
               sizes="32px"

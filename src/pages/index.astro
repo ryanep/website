@@ -11,19 +11,11 @@ import {
 } from "@/components/home";
 import { BaseLayout } from "@/layouts";
 import { t } from "@/lib/translations";
-import { parseHomePageData } from "@/lib/contentful/parsers/home";
-import { parseSiteSettings } from "@/lib/contentful/parsers/site-settings";
-import { createGraphqlClient } from "@/lib/contentful/client";
+import { getHomePageData } from "@/lib/contentful/home";
 import { normalizeProtocolRelativeUrl } from "@/lib/url";
 
-const sdk = createGraphqlClient();
-const [homeResponse, siteSettingsResponse] = await Promise.all([
-  sdk.getHome(),
-  sdk.getSiteSettings(),
-]);
-const { blogPosts, projects, technology, work } =
-  parseHomePageData(homeResponse);
-const { isBlogPageEnabled } = parseSiteSettings(siteSettingsResponse);
+const { blogPosts, isBlogPageEnabled, projects, technology, work } =
+  await getHomePageData();
 const image = normalizeProtocolRelativeUrl(t("home.aboutBanner.imageUrl"));
 const jsonLd = {
   "@context": "https://schema.org",

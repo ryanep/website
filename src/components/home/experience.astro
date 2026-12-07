@@ -1,5 +1,5 @@
 ---
-import { Heading, Image, Section, Spacer, Wrap } from "@/components/ui";
+import { Heading, Icon, Section, Spacer, Wrap } from "@/components/ui";
 import { t } from "@/lib/translations";
 
 interface Props {
@@ -13,6 +13,7 @@ interface Props {
     icon: {
       alt: string;
       height: number;
+      href?: string;
       url: string;
       width: number;
     };
@@ -60,10 +61,11 @@ const MAX_ITEM_COUNT = 9;
                       class="mr-3 flex aspect-square size-11 items-center justify-center rounded-md"
                       style={{ backgroundColor: work.colour }}
                     >
-                      <Image
+                      <Icon
                         alt={work.icon.alt}
                         class="block max-h-6 max-w-[24px] opacity-80 brightness-200"
                         height={work.icon.height}
+                        href={work.icon.href}
                         src={work.icon.url}
                         width={work.icon.width}
                         sizes="24px"

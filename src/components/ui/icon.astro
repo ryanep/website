@@ -1,0 +1,38 @@
+---
+import Image from "./image.astro";
+
+interface Props {
+  alt: string;
+  class?: string;
+  height: number;
+  href?: string;
+  sizes?: string;
+  src: string;
+  width: number;
+}
+
+const { alt, class: className, height, href, sizes, src, width } = Astro.props;
+---
+
+{href ? (
+  <svg
+    aria-hidden={alt ? undefined : "true"}
+    aria-label={alt || undefined}
+    class:list={["size-auto", className]}
+    height={height}
+    role={alt ? "img" : undefined}
+    viewBox={`0 0 ${width} ${height}`}
+    width={width}
+  >
+    <use href={href} width={width} height={height} />
+  </svg>
+) : (
+  <Image
+    alt={alt}
+    class={className}
+    height={height}
+    sizes={sizes}
+    src={src}
+    width={width}
+  />
+)}
