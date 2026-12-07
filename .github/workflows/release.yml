@@ -37,13 +37,13 @@ jobs:
         name: Run codegen
         run: npm run codegen
 
-      - name: Lint code
-        run: npm run lint
-
       - env:
           CONTENTFUL_GRAPHQL_ENDPOINT: ${{ secrets.CONTENTFUL_GRAPHQL_ENDPOINT }}
         name: Type check
         run: npm run typecheck
+
+      - name: Lint code
+        run: npm run lint
 
       - env:
           CONTENTFUL_GRAPHQL_ENDPOINT: ${{ secrets.CONTENTFUL_GRAPHQL_ENDPOINT }}
