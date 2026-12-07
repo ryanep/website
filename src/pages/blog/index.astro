@@ -1,0 +1,29 @@
+---
+import { ContentLayout } from "@/layouts";
+import { BlogPostCard } from "@/components/blog";
+import { getBlogPosts } from "@/lib/blog";
+import { t } from "@/lib/translations";
+
+const blogPosts = await getBlogPosts();
+---
+
+<ContentLayout
+  title={t("blog.pageTitle")}
+  description={t("blog.metaDescription")}
+>
+  <main id="main" tabindex="-1">
+    <h1 class="mb-8 text-4xl font-black">Blog</h1>
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+      {
+        blogPosts.map((post) => (
+          <BlogPostCard
+            name={post.name}
+            summary={post.summary}
+            thumbnail={post.thumbnail}
+            url={post.url}
+          />
+        ))
+      }
+    </div>
+  </main>
+</ContentLayout>

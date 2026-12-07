@@ -1,0 +1,29 @@
+---
+import { Heading, Section, Spacer, Wrap } from "@/components/ui";
+import { t } from "@/lib/translations";
+
+interface Props {
+  readonly description: string;
+  readonly heading: string;
+}
+
+const { description, heading } = Astro.props;
+---
+
+<Section>
+  <Wrap>
+    <Heading text={heading} type="h2" />
+    <Spacer size="small" />
+
+    <p class="mx-auto mb-8 max-w-3xl text-lg font-medium">
+      {description}
+    </p>
+
+    <a
+      class="relative inline-block cursor-pointer rounded-full border-2 border-primary bg-transparent px-6 py-2 text-base font-bold text-primary transition-all hover:bg-primary hover:text-white disabled:text-transparent dark:border-primary-dark dark:bg-transparent dark:text-neutral-300 dark:hover:bg-primary-dark"
+      href={t("home.contactBanner.buttonUrl")}
+    >
+      {t("home.contactBanner.buttonTitle")}
+    </a>
+  </Wrap>
+</Section>

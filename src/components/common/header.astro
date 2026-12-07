@@ -1,0 +1,44 @@
+---
+import Navigation from "./navigation.astro";
+import Logo from "./logo.astro";
+import { Wrap } from "@/components/ui";
+import { t } from "@/lib/translations";
+
+interface Props {
+  readonly isNavEnabled?: boolean;
+  readonly isWithBackground?: boolean;
+}
+
+const { isNavEnabled = false, isWithBackground = false } = Astro.props;
+
+const navLinks = [
+  {
+    title: t("navigation.home"),
+    url: "/",
+  },
+  {
+    title: t("navigation.blog"),
+    url: "/blog/",
+  },
+  {
+    title: t("navigation.now"),
+    url: "/now/",
+  },
+  {
+    title: t("navigation.uses"),
+    url: "/uses/",
+  },
+];
+---
+
+<header
+  class:list={["w-full", isWithBackground && "bg-primary dark:bg-primary-dark"]}
+>
+  <Wrap className="flex h-16 items-center">
+    <a class="mr-auto" href="/">
+      <Logo />
+    </a>
+
+    {isNavEnabled ? <Navigation links={navLinks} /> : null}
+  </Wrap>
+</header>

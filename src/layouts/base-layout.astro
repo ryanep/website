@@ -1,0 +1,42 @@
+---
+import "@/styles/global.css";
+import { BaseHead } from "@/components/common";
+import { language, t } from "@/lib/translations";
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  imageAlt?: string;
+  article?: boolean;
+  noindex?: boolean;
+  jsonLd?: object;
+}
+const { title, jsonLd, ...metadata } = Astro.props;
+const pageTitle =
+  title === t("home.pageTitle") ? title : `${title} - ${t("common.siteName")}`;
+---
+
+<!doctype html>
+<html lang={language}>
+  <head>
+    <BaseHead title={pageTitle} {...metadata} />
+    {
+      jsonLd && (
+        <script
+          type="application/ld+json"
+          set:html={JSON.stringify(jsonLd).replace(/</gv, "\\u003c")}
+        />
+      )
+    }
+  </head>
+  <body
+    class="flex min-h-dvh flex-col bg-white text-neutral-700 antialiased dark:bg-black dark:text-neutral-300"
+  >
+    <a
+      class="absolute -left-full top-4 z-50 rounded-md bg-primary px-4 py-2 text-white no-underline focus:left-4"
+      href="#main">Skip to content</a
+    >
+    <slot />
+  </body>
+</html>

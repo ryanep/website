@@ -1,0 +1,96 @@
+---
+import { Header, Footer } from "@/components/common";
+import {
+  AboutBanner,
+  BlogPostBanner,
+  ContactBanner,
+  HeadingBanner,
+  IconBanner,
+  PersonalWorkBanner,
+  TimelineBanner,
+} from "@/components/home";
+import { BaseLayout } from "@/layouts";
+import { t } from "@/lib/translations";
+import { parseHomePageData } from "@/lib/contentful/parsers/home";
+import { parseSiteSettings } from "@/lib/contentful/parsers/site-settings";
+import { createGraphqlClient } from "@/lib/contentful/client";
+import { normalizeProtocolRelativeUrl } from "@/lib/url";
+
+const sdk = createGraphqlClient();
+const [homeResponse, siteSettingsResponse] = await Promise.all([
+  sdk.getHome(),
+  sdk.getSiteSettings(),
+]);
+const { blogPosts, projects, technology, work } =
+  parseHomePageData(homeResponse);
+const { isBlogPageEnabled } = parseSiteSettings(siteSettingsResponse);
+const image = normalizeProtocolRelativeUrl(t("home.aboutBanner.imageUrl"));
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "description": t("home.metaDescription"),
+  image,
+  "jobTitle": t("home.headingBanner.description"),
+  "name": t("home.headingBanner.heading"),
+  "sameAs": ["https://github.com/ryanep", "https://linkedin.com/in/ryanep"],
+  "url": t("common.siteUrl"),
+};
+---
+
+<BaseLayout
+  title={t("home.pageTitle")}
+  description={t("home.metaDescription")}
+  image={image}
+  jsonLd={jsonLd}
+>
+  <main id="main" tabindex="-1">
+    <div class="relative">
+      <div class="absolute z-10 w-full"><Header isNavEnabled /></div>
+      <HeadingBanner
+        description={t("home.headingBanner.description")}
+        heading={t("home.headingBanner.heading")}
+      />
+    </div>
+    <div>
+      <AboutBanner
+        description={t("home.aboutBanner.description")}
+        heading={t("home.aboutBanner.heading")}
+        image={{
+          title: t("home.aboutBanner.imageTitle"),
+          url: t("home.aboutBanner.imageUrl"),
+        }}
+      />
+      <IconBanner
+        description={t("home.iconBanner.description")}
+        heading={t("home.iconBanner.heading")}
+        items={technology}
+      />
+      <PersonalWorkBanner
+        description={t("home.personalWorkBanner.description")}
+        heading={t("home.personalWorkBanner.heading")}
+        projects={projects}
+      />
+      <TimelineBanner
+        description={t("home.workExperienceBanner.description")}
+        heading={t("home.workExperienceBanner.heading")}
+        expandButtonText={t("common.showAll")}
+        items={work}
+      />
+      {
+        isBlogPageEnabled && (
+          <BlogPostBanner
+            description={t("home.blogPostBanner.description")}
+            heading={t("home.blogPostBanner.heading")}
+            posts={blogPosts}
+            viewAllText={t("common.viewAllPosts")}
+          />
+        )
+      }
+      <ContactBanner
+        description={t("home.contactBanner.description")}
+        heading={t("home.contactBanner.heading")}
+      />
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>

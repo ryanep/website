@@ -1,0 +1,55 @@
+---
+import { BlogPostCard } from "@/components/blog";
+import { Heading, Section, Spacer, Wrap } from "@/components/ui";
+
+interface Props {
+  readonly description: string;
+  readonly heading: string;
+  readonly posts: {
+    id: string;
+    name: string;
+    slug: string;
+    summary: string;
+    thumbnail: {
+      alt: string;
+      url: string;
+    };
+    url: string;
+  }[];
+  readonly viewAllText: string;
+}
+
+const { description, heading, posts, viewAllText } = Astro.props;
+---
+
+<Section>
+  <Wrap>
+    <Heading text={heading} type="h2" />
+    <Spacer size="small" />
+
+    <p class="mx-auto max-w-4xl text-lg font-medium">{description}</p>
+    <Spacer size="large" />
+
+    <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {
+        posts.map((post) => (
+          <BlogPostCard
+            name={post.name}
+            summary={post.summary}
+            thumbnail={post.thumbnail}
+            url={post.url}
+          />
+        ))
+      }
+    </div>
+
+    <Spacer size="large" />
+
+    <a
+      class="relative inline-block cursor-pointer rounded-full border-2 border-primary bg-transparent px-6 py-2 text-base font-bold text-primary transition-all hover:bg-primary hover:text-white disabled:text-transparent dark:border-primary-dark dark:bg-transparent dark:text-neutral-300 dark:hover:bg-primary-dark"
+      href="/blog/"
+    >
+      {viewAllText}
+    </a>
+  </Wrap>
+</Section>

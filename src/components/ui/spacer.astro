@@ -1,0 +1,13 @@
+---
+interface Props {
+  readonly size: "large" | "medium" | "small";
+}
+
+const { size } = Astro.props;
+---
+
+<Fragment>
+  {size === "small" && <div class="h-3" />}
+  {size === "medium" && <div class="h-6" />}
+  {size === "large" && <div class="h-10" />}
+</Fragment>

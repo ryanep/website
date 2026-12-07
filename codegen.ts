@@ -1,19 +1,17 @@
-import { loadEnvConfig } from "@next/env";
+import "dotenv/config";
 import { config } from "./src/config";
 import type { CodegenConfig } from "@graphql-codegen/cli";
-
-loadEnvConfig(process.cwd());
 
 const codegenConfig: CodegenConfig = {
   documents: "src/**/*.graphql",
   generates: {
-    "./src/generated/graphql.schema.json": {
+    "./src/lib/contentful/generated/graphql.schema.json": {
       plugins: ["introspection"],
     },
-    "./src/generated/schema.graphql": {
+    "./src/lib/contentful/generated/schema.graphql": {
       plugins: ["schema-ast"],
     },
-    "./src/generated/sdk.ts": {
+    "./src/lib/contentful/generated/sdk.ts": {
       config: {
         scalars: {
           DateTime: "string",

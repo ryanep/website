@@ -1,12 +1,12 @@
 .DS_Store
 .env
 .env.*
-.next
+.astro
 *.log
 /dist
 /out
-/src/generated
-/src/app/manifest.webmanifest
+/src/lib/contentful/generated
+/public/manifest.webmanifest
 node_modules
 public/icons
 .devcontainer/devcontainer.env

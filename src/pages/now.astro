@@ -1,0 +1,24 @@
+---
+import { ContentLayout } from "@/layouts";
+import { Markdown } from "@/components/ui";
+import { t } from "@/lib/translations";
+import { createGraphqlClient } from "@/lib/contentful/client";
+import { parseNow } from "@/lib/contentful/parsers/now";
+
+const { content, name, publishedAt } = parseNow(
+  await createGraphqlClient().getNow()
+);
+---
+
+<ContentLayout
+  title={t("now.pageTitle")}
+  description={t("now.metaDescription")}
+>
+  <main id="main" tabindex="-1">
+    <h1 class="mb-1 text-4xl font-black">{name}</h1>
+    <div class="mb-8 font-medium">
+      <Markdown source={t("now.lastPublished", { date: publishedAt })} />
+    </div>
+    <div class="mb-8 max-w-3xl"><Markdown source={content} /></div>
+  </main>
+</ContentLayout>

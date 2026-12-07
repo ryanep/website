@@ -1,0 +1,17 @@
+---
+interface Props {
+  readonly text: string;
+  readonly type: "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
+}
+
+const { text, type } = Astro.props;
+---
+
+<Fragment>
+  {type === "h1" && <h1 class="text-4xl font-black">{text}</h1>}
+  {type === "h2" && <h2 class="text-3xl font-black">{text}</h2>}
+  {type === "h3" && <h3 class="text-2xl font-black">{text}</h3>}
+  {type === "h4" && <h4 class="text-xl font-black">{text}</h4>}
+  {type === "h5" && <h5 class="text-base font-black">{text}</h5>}
+  {type === "h6" && <h6 class="text-sm font-black">{text}</h6>}
+</Fragment>

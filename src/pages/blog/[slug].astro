@@ -1,0 +1,64 @@
+---
+import { ContentLayout } from "@/layouts";
+import { Image, Markdown } from "@/components/ui";
+import { getBlogPosts } from "@/lib/blog";
+import { t } from "@/lib/translations";
+import { normalizeProtocolRelativeUrl } from "@/lib/url";
+import type { InferGetStaticPropsType } from "astro";
+
+export const getStaticPaths = async () =>
+  (await getBlogPosts()).map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { post } = Astro.props;
+const { content, name, publishDate, thumbnail, summary } = post;
+const siteUrl = t("common.siteUrl");
+const image = normalizeProtocolRelativeUrl(thumbnail.url);
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "author": {
+    "@type": "Person",
+    "name": t("home.headingBanner.heading"),
+    "url": siteUrl,
+  },
+  "datePublished": publishDate.toISOString(),
+  "description": summary,
+  "headline": name,
+  image,
+  "url": new URL(Astro.url.pathname, Astro.site).href,
+};
+const readTime = Math.ceil(content.trim().split(/\s+/v).length / 200);
+---
+
+<ContentLayout
+  title={name}
+  description={summary}
+  image={image}
+  imageAlt={thumbnail.alt}
+  article
+  jsonLd={jsonLd}
+>
+  <main class="mx-auto max-w-3xl" id="main" tabindex="-1">
+    <div class="mb-12 text-center">
+      <h1 class="mb-4 text-6xl font-black">{name}</h1>
+      <p class="font-medium">
+        {t("blog.header.published", { date: publishDate })} - {
+          t("blog.header.averageReadTime", { count: readTime })
+        }
+      </p>
+    </div>
+    <Image
+      alt={thumbnail.alt}
+      class="mb-12 block aspect-video w-full rounded-md object-cover lg:scale-105"
+      height={432}
+      width={768}
+      src={thumbnail.url}
+      sizes="(max-width: 768px) 100vw, 768px"
+      priority
+    />
+    <Markdown source={content} />
+  </main>
+</ContentLayout>

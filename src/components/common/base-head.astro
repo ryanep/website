@@ -1,0 +1,53 @@
+---
+import { t } from "@/lib/translations";
+import { normalizeProtocolRelativeUrl } from "@/lib/url";
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  imageAlt?: string;
+  article?: boolean;
+  noindex?: boolean;
+}
+const { title, description, image, imageAlt, article, noindex } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const imageUrl = normalizeProtocolRelativeUrl(image);
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="light dark" />
+<meta
+  name="theme-color"
+  content="#3b82f6"
+  media="(prefers-color-scheme: light)"
+/>
+<meta
+  name="theme-color"
+  content="#1e293b"
+  media="(prefers-color-scheme: dark)"
+/>
+<title>{title}</title>
+{description && <meta name="description" content={description} />}
+<link rel="icon" href="/favicon.ico" />
+<link rel="canonical" href={canonical} />
+<link
+  rel="alternate"
+  type="application/rss+xml"
+  title={t("rss.feed.title")}
+  href="/blog/rss.xml"
+/>
+{noindex && <meta name="robots" content="noindex, nofollow" />}
+<meta property="og:title" content={title} />
+{description && <meta property="og:description" content={description} />}
+<meta property="og:url" content={canonical} />
+<meta property="og:type" content={article ? "article" : "website"} />
+<meta property="og:locale" content="en_GB" />
+<meta property="og:site_name" content={t("common.siteName")} />
+{imageUrl && <meta property="og:image" content={imageUrl} />}
+{imageUrl && <meta property="og:image:alt" content={imageAlt ?? title} />}
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content={title} />
+{description && <meta name="twitter:description" content={description} />}
+{imageUrl && <meta name="twitter:image" content={imageUrl} />}

@@ -1,0 +1,69 @@
+---
+import { generateBubbles } from "@/lib/bubbles";
+
+const bubbles = generateBubbles(14);
+---
+
+<div
+  aria-hidden="true"
+  class="pointer-events-none absolute inset-0 overflow-hidden"
+>
+  {
+    bubbles.map((bubble) => (
+      <div
+        class:list={["bubble absolute", bubble.id > 6 && "hidden md:block"]}
+        style={{
+          "left": `${bubble.left}%`,
+          "top": `${bubble.top}%`,
+          "--x": `${(bubble.left - 50) * 1.8}px`,
+          "--y": `${(bubble.top - 50) * 1.8}px`,
+        }}
+      >
+        <div
+          class="drift size-16 rounded-sm bg-black opacity-10"
+          style={{
+            "--drift": `${8 + bubble.size * 2}px`,
+            "--duration": `${9 + (bubble.id % 5) * 2}s`,
+            "--scale": 0.8 + bubble.size * 0.06,
+            "--direction": bubble.id % 2 ? -1 : 1,
+          }}
+        />
+      </div>
+    ))
+  }
+</div>
+<style>
+  .drift {
+    transform: scale(var(--scale));
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .drift {
+      animation: drift var(--duration) ease-in-out infinite;
+    }
+    @supports (animation-timeline: scroll()) {
+      .bubble {
+        animation: disperse 1ms linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0px 400px;
+      }
+    }
+  }
+  @keyframes drift {
+    0%,
+    100% {
+      transform: scale(var(--scale)) rotate(calc(var(--direction) * 4deg));
+    }
+    50% {
+      transform: translate(
+          calc(var(--direction) * var(--drift)),
+          calc(-1 * var(--drift))
+        )
+        scale(var(--scale)) rotate(calc(var(--direction) * 8deg));
+    }
+  }
+  @keyframes disperse {
+    to {
+      transform: translate(var(--x), var(--y));
+    }
+  }
+</style>

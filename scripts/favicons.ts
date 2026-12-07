@@ -3,7 +3,7 @@ import path from "node:path";
 import { favicons } from "favicons";
 
 const source = "./docs/icon.svg";
-const appRootPath = "./src/app";
+const appRootPath = "./public";
 const iconOutputPath = "./public/icons";
 
 const configuration = {

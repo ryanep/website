@@ -1,0 +1,62 @@
+---
+import { normalizeProtocolRelativeUrl } from "@/lib/url";
+
+interface Props {
+  alt: string;
+  class?: string;
+  height?: number;
+  width?: number;
+  src: string;
+  priority?: boolean;
+  sizes?: string;
+}
+const {
+  alt,
+  class: className,
+  height,
+  width,
+  src,
+  priority = false,
+  sizes,
+} = Astro.props;
+const url = normalizeProtocolRelativeUrl(src);
+const contentfulUrl = (size: number) => {
+  if (!url) return undefined;
+  const image = new URL(url);
+  if (
+    image.hostname !== "images.ctfassets.net" ||
+    /\.svg$/iv.test(image.pathname)
+  )
+    return url;
+  image.searchParams.set("w", String(size));
+  image.searchParams.set("fm", "webp");
+  return image.href;
+};
+const optimized =
+  url && width && /^https?:\/\/images\.ctfassets\.net\//v.test(url)
+    ? contentfulUrl(width)
+    : url;
+const responsive =
+  optimized !== url && width
+    ? [width, width * 2, ...(sizes ? [width * 3] : [])]
+        .map((size) => `${contentfulUrl(size)} ${size}w`)
+        .join(", ")
+    : undefined;
+---
+
+{
+  url && (
+    <img
+      alt={alt}
+      class={className}
+      src={optimized}
+      width={width}
+      height={height}
+      srcset={responsive}
+      sizes={responsive ? (sizes ?? `${width}px`) : undefined}
+      loading={priority ? "eager" : "lazy"}
+      fetchpriority={priority ? "high" : undefined}
+      decoding="async"
+    />
+  )
+}

@@ -1,0 +1,23 @@
+---
+import { Heading, Spacer, Wrap } from "@/components/ui";
+import Bubbles from "./bubbles.astro";
+
+interface Props {
+  heading: string;
+  description: string;
+}
+const { heading, description } = Astro.props;
+---
+
+<div
+  class="sticky flex h-[400px] flex-row items-center overflow-hidden bg-primary text-white transition-colors dark:bg-primary-dark"
+>
+  <Bubbles />
+  <Wrap className="flex flex-col items-center">
+    <div class="text-center"><Heading text={heading} type="h1" /></div>
+    <Spacer size="small" />
+    <div class="text-center">
+      <p class="text-xl font-medium">{description}</p>
+    </div>
+  </Wrap>
+</div>

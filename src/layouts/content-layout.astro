@@ -1,0 +1,14 @@
+---
+import { Header, Footer } from "@/components/common";
+import { Wrap } from "@/components/ui";
+import BaseLayout from "./base-layout.astro";
+import type { ComponentProps } from "astro/types";
+
+type Props = ComponentProps<typeof BaseLayout>;
+---
+
+<BaseLayout {...Astro.props}>
+  <Header isNavEnabled isWithBackground />
+  <Wrap className="w-full grow py-16"><slot /></Wrap>
+  <Footer />
+</BaseLayout>

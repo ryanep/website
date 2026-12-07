@@ -1,0 +1,35 @@
+---
+import { Image } from "@/components/ui";
+
+interface Props {
+  readonly name: string;
+  readonly summary: string;
+  readonly thumbnail: {
+    alt: string;
+    url: string;
+  };
+  readonly url: string;
+}
+
+const { name, summary, thumbnail, url } = Astro.props;
+---
+
+<article>
+  <a
+    class="block h-full rounded-xl bg-neutral-100 p-4 text-left shadow transition-opacity hover:opacity-90 dark:bg-neutral-900"
+    href={url}
+  >
+    <Image
+      alt={thumbnail.alt}
+      class="mb-4 block aspect-video w-full rounded-md object-cover"
+      height={180}
+      src={thumbnail.url}
+      width={320}
+      sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 320px"
+    />
+
+    <h3 class="mb-2 text-xl font-bold">{name}</h3>
+
+    <p class="font-medium">{summary}</p>
+  </a>
+</article>
