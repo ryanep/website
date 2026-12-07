@@ -10,7 +10,7 @@ security-headers = true
 
 [[advanced.headers]]
 source = "/**"
-headers.Content-Security-Policy = "default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; font-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
+headers.Content-Security-Policy = "default-src 'none'; connect-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; font-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
 
 [[advanced.headers]]
 source = "/**/*.{html,xml,txt,ico,webmanifest}"
