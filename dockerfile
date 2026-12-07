@@ -5,7 +5,7 @@ WORKDIR /app
 
 COPY package.json package-lock.json ./
 RUN --mount=type=cache,target=/root/.npm \
-    HUSKY=0 npm ci --no-audit --no-fund
+    HUSKY=0 npm ci --include=dev --no-audit --no-fund
 
 FROM dependencies AS builder
 
