@@ -47,6 +47,47 @@ Browser theme colours and favicon colours use the same token resolver. Their exi
 
 The pull request workflow validates tokens and runs `npm run test:integration -- tests/design-tokens.spec.ts` without a Contentful connection.
 
+### Performance checks
+
+[Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci) audits the production static site with mobile emulation. Configure the same Contentful endpoint used for development, and install Chrome or Chromium, then run:
+
+```sh
+npm ci
+npm run codegen
+npm run build
+npm run lighthouse
+```
+
+The configuration in `lighthouserc.json` serves `dist/` on a temporary local port (no development server required). It runs three times per URL on `/`, `/blog/`, `/blog/introduction/`, `/now/` and `/uses/`. Keep the representative article path up to date if the CMS slug changes. Lighthouse uses simulated mobile network and CPU throttling; the local static server does not reproduce production hosting, CDN or cache conditions.
+
+The budgets use the median of the three runs for each URL:
+
+| Metric                   | Budget    | Action  |
+| ------------------------ | --------- | ------- |
+| Largest Contentful Paint | ≤ 2.5 s   | Error   |
+| Cumulative Layout Shift  | ≤ 0.1     | Error   |
+| Total Blocking Time      | ≤ 200 ms  | Error   |
+| Performance score        | ≥ 0.90    | Warning |
+| Total transferred size   | ≤ 200 KiB | Warning |
+
+The initial mobile baseline (Lighthouse 13.6, three runs per page, local production build) was:
+
+| Page                  | Median LCP | CLS | TBT  | Performance | Transfer |
+| --------------------- | ---------- | --- | ---- | ----------- | -------- |
+| `/`                   | 753 ms     | 0   | 0 ms | 1.00        | 51.8 KiB |
+| `/blog/`              | 902 ms     | 0   | 0 ms | 1.00        | 15.2 KiB |
+| `/blog/introduction/` | 752 ms     | 0   | 0 ms | 1.00        | 16.3 KiB |
+| `/now/`               | 752 ms     | 0   | 0 ms | 1.00        | 9.1 KiB  |
+| `/uses/`              | 752 ms     | 0   | 0 ms | 1.00        | 9.4 KiB  |
+
+The measured LCP ranged from 752 to 902 ms across all 15 runs; CLS and TBT were zero in every run. The error budgets leave room for CI variability while guarding good LCP, CLS and TBT values. The score and transfer budgets warn about broader regressions or growth in CMS content without blocking a PR. TBT is a lab responsiveness proxy: these navigation audits do not measure INP or establish real-user Core Web Vitals compliance.
+
+If Chrome is not detected automatically, set the `CHROME_PATH` environment variable to its executable. In an isolated development container without Chrome sandbox support, use `npm run lighthouse -- --collect.settings.chromeFlags=--no-sandbox` with a trusted local build.
+
+Reports are written locally to `lighthouse-reports/` (HTML, JSON and a manifest identifying the representative run for each URL). The raw results and assertion output are in `.lighthouseci/`. No reports are sent to Lighthouse's public temporary storage.
+
+The Lighthouse pull request workflow runs for trusted same-repository branches with the `CONTENTFUL_GRAPHQL_ENDPOINT` secret available. Fork and Dependabot pull requests are skipped, and missing secrets produce an explicit skip notice. The secret is scoped to the availability and production build steps. The workflow retains reports as a GitHub Actions artifact for seven days, including when a budget assertion fails.
+
 ## Production container
 
 With `CONTENTFUL_GRAPHQL_ENDPOINT` exported in your environment, build and run the production image:
