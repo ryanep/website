@@ -17,9 +17,9 @@ jobs:
           cache: npm
           node-version: 24.x
 
-      - name: Install dependencies
-        env:
+      - env:
           HUSKY: 0
+        name: Install dependencies
         run: npm ci --include=dev --prefer-offline --no-audit --no-fund
 
       - name: Validate design tokens
