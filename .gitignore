@@ -18,3 +18,5 @@ public/icons
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+/.lighthouseci/
+/lighthouse-reports/

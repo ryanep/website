@@ -9,6 +9,8 @@ export default defineConfig([
       ".astro/**",
       "src/lib/contentful/generated/**",
       "src/generated/design-tokens/**",
+      ".lighthouseci/**",
+      "lighthouse-reports/**",
     ],
   },
   createConfig({ features: ["testing-library"] }),
