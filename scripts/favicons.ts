@@ -1,6 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { favicons } from "favicons";
+import { faviconColors } from "../src/lib/design-tokens";
 
 const source = "./docs/icon.svg";
 const appRootPath = "./public";
@@ -8,7 +9,7 @@ const iconOutputPath = "./public/icons";
 
 const configuration = {
   appleStatusBarStyle: "black-translucent",
-  background: "#3c1f1f",
+  background: faviconColors.background,
   dir: "auto",
   display: "standalone",
   icons: {
@@ -21,7 +22,7 @@ const configuration = {
   },
   lang: "en-GB",
   path: "/icons",
-  theme_color: "#3c1f1f",
+  theme_color: faviconColors.theme,
   version: "1.0",
 };
 

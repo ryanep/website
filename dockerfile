@@ -9,7 +9,8 @@ RUN --mount=type=cache,target=/root/.npm \
 
 FROM dependencies AS builder
 
-COPY astro.config.mjs codegen.ts tsconfig.json ./
+COPY astro.config.mjs codegen.ts tsconfig.json terrazzo.config.ts ./
+COPY design-tokens ./design-tokens
 COPY public ./public
 COPY src ./src
 COPY scripts/compress-assets.mjs ./scripts/

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "color": {
+    "$type": "color",
+    "surface": { "$value": "{palette.black}" },
+    "surface-muted": { "$value": "{palette.neutral.900}" },
+    "surface-raised": { "$value": "{palette.neutral.800}" },
+    "brand-surface": { "$value": "{palette.brand-dark}" },
+    "foreground": { "$value": "{palette.neutral.300}" },
+    "foreground-muted": { "$value": "{palette.neutral.400}" },
+    "tooltip-surface": { "$value": "{palette.neutral.700}" },
+    "tooltip-foreground": { "$value": "{palette.white}" },
+    "divider": { "$value": "{palette.neutral.800}" },
+    "timeline-line": { "$value": "{palette.neutral.400}" },
+    "timeline-marker": { "$value": "{palette.neutral.500}" },
+    "action-border": { "$value": "{palette.brand-dark}" },
+    "action-foreground": { "$value": "{palette.neutral.300}" },
+    "action-hover-surface": { "$value": "{palette.brand-dark}" }
+  },
+  "asset": {
+    "$type": "color",
+    "browser-theme": { "$value": "{palette.browser-dark}" }
+  }
+}

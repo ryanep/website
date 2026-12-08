@@ -31,6 +31,22 @@ npm run dev
 
 `npm run build` emits static files to `dist/`. Run `npm run start` to serve the production build locally on port 3000.
 
+### Design tokens
+
+The [DTCG 2025.10 design tokens](https://www.designtokens.org/TR/2025.10/) in `design-tokens/` are the source of truth for website colours and the sans-serif font stack:
+
+- `foundation.tokens.json` defines the palette, typography and theme-independent roles.
+- `light.tokens.json` and `dark.tokens.json` map semantic roles to palette colours.
+- `site.resolver.json` combines the foundation with the selected theme.
+
+[Terrazzo](https://terrazzo.app/) generates the Tailwind theme and typed JavaScript resolver in `src/generated/design-tokens/`. Use semantic utilities such as `bg-surface`, `text-foreground` and `bg-brand-surface`; they automatically follow the system colour scheme. Tailwind continues to provide its default spacing, sizing and other utility scales.
+
+Run `npm run tokens:build` after editing tokens, or `npm run tokens:check` to validate them. Generation also runs before development, builds, linting, type checking, integration tests and favicon generation. Do not edit the generated files.
+
+Browser theme colours and favicon colours use the same token resolver. Their existing colours are intentionally preserved as separate roles.
+
+The pull request workflow validates tokens and runs `npm run test:integration -- tests/design-tokens.spec.ts` without a Contentful connection.
+
 ## Production container
 
 With `CONTENTFUL_GRAPHQL_ENDPOINT` exported in your environment, build and run the production image:

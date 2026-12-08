@@ -1,0 +1,9 @@
+@theme {
+  @tz (theme: "light");
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    @tz (theme: "dark");
+  }
+}
