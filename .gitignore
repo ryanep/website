@@ -6,6 +6,7 @@
 /dist
 /out
 /src/lib/contentful/generated
+/src/generated/design-tokens/
 /public/manifest.webmanifest
 node_modules
 public/icons

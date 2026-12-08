@@ -1,0 +1,98 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "palette": {
+    "$type": "color",
+    "brand": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6352941176470588, 0.33725490196078434, 0.33725490196078434
+        ]
+      }
+    },
+    "brand-dark": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.23529411764705882, 0.12156862745098039, 0.12156862745098039
+        ]
+      }
+    },
+    "white": {
+      "$value": { "colorSpace": "srgb", "components": [1, 1, 1] }
+    },
+    "black": {
+      "$value": { "colorSpace": "srgb", "components": [0, 0, 0] }
+    },
+    "neutral": {
+      "100": {
+        "$value": { "colorSpace": "oklch", "components": [0.97, 0, 0] }
+      },
+      "300": {
+        "$value": { "colorSpace": "oklch", "components": [0.87, 0, 0] }
+      },
+      "400": {
+        "$value": { "colorSpace": "oklch", "components": [0.708, 0, 0] }
+      },
+      "500": {
+        "$value": { "colorSpace": "oklch", "components": [0.556, 0, 0] }
+      },
+      "600": {
+        "$value": { "colorSpace": "oklch", "components": [0.439, 0, 0] }
+      },
+      "700": {
+        "$value": { "colorSpace": "oklch", "components": [0.371, 0, 0] }
+      },
+      "800": {
+        "$value": { "colorSpace": "oklch", "components": [0.269, 0, 0] }
+      },
+      "900": {
+        "$value": { "colorSpace": "oklch", "components": [0.205, 0, 0] }
+      }
+    },
+    "browser-light": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.23137254901960785, 0.5098039215686274, 0.9647058823529412
+        ]
+      }
+    },
+    "browser-dark": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.11764705882352941, 0.1607843137254902, 0.23137254901960785
+        ]
+      }
+    }
+  },
+  "font": {
+    "sans": {
+      "$type": "fontFamily",
+      "$value": [
+        "ui-sans-serif",
+        "system-ui",
+        "sans-serif",
+        "Apple Color Emoji",
+        "Segoe UI Emoji",
+        "Segoe UI Symbol",
+        "Noto Color Emoji"
+      ]
+    }
+  },
+  "color": {
+    "$type": "color",
+    "action-hover-foreground": { "$value": "{palette.white}" },
+    "bubble": { "$value": "{palette.black}" },
+    "focus": { "$value": "{palette.brand}" },
+    "skip-link": { "$value": "{palette.brand}" },
+    "on-brand": { "$value": "{palette.white}" },
+    "blockquote": { "$value": "{palette.neutral.400}" }
+  },
+  "asset": {
+    "$type": "color",
+    "favicon-background": { "$value": "{palette.brand-dark}" },
+    "favicon-theme": { "$value": "{palette.brand-dark}" }
+  }
+}

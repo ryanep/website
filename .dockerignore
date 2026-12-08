@@ -6,6 +6,9 @@
 !astro.config.mjs
 !codegen.ts
 !tsconfig.json
+!terrazzo.config.ts
+!design-tokens/
+!design-tokens/**
 !scripts/
 !scripts/compress-assets.mjs
 !public/
@@ -13,3 +16,4 @@
 !src/
 !src/**
 src/lib/contentful/generated/
+src/generated/design-tokens/

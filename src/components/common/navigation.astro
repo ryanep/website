@@ -14,7 +14,7 @@ const { links } = Astro.props;
     {links.map((link) => (
       <li>
         <a
-          class="flex h-full items-center text-base font-bold text-white no-underline transition-colors hover:underline"
+          class="flex h-full items-center text-base font-bold text-on-brand no-underline transition-colors hover:underline"
           href={link.url}
         >
           {link.title}

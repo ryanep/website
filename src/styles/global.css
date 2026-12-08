@@ -1,15 +1,8 @@
 @import "tailwindcss";
-
-@theme {
-  --font-sans:
-    ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
-    "Segoe UI Symbol", "Noto Color Emoji";
-  --color-primary: #a25656;
-  --color-primary-dark: #3c1f1f;
-}
+@import "../generated/design-tokens/theme.css";
 
 @layer base {
   *:focus-visible {
-    @apply outline-none ring-2 ring-primary ring-offset-2;
+    @apply outline-none ring-2 ring-focus ring-offset-2;
   }
 }

@@ -1,4 +1,5 @@
 ---
+import { browserThemeColors } from "@/lib/design-tokens";
 import { t } from "@/lib/translations";
 import { normalizeProtocolRelativeUrl } from "@/lib/url";
 
@@ -20,12 +21,12 @@ const imageUrl = normalizeProtocolRelativeUrl(image);
 <meta name="color-scheme" content="light dark" />
 <meta
   name="theme-color"
-  content="#3b82f6"
+  content={browserThemeColors.light}
   media="(prefers-color-scheme: light)"
 />
 <meta
   name="theme-color"
-  content="#1e293b"
+  content={browserThemeColors.dark}
   media="(prefers-color-scheme: dark)"
 />
 <title>{title}</title>
