@@ -9,11 +9,28 @@ interface Props {
   image?: string;
   imageAlt?: string;
   article?: boolean;
+  publishDate?: Date;
   noindex?: boolean;
 }
-const { title, description, image, imageAlt, article, noindex } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site);
-const imageUrl = normalizeProtocolRelativeUrl(image);
+const { title, description, image, imageAlt, article, publishDate, noindex } =
+  Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const defaultImage = noindex ? undefined : t("home.aboutBanner.imageUrl");
+const sharingImage = normalizeProtocolRelativeUrl(image || defaultImage);
+const imageUrl = sharingImage ? new URL(sharingImage, Astro.site) : undefined;
+// Social preview crawlers have broader support for JPEG than AVIF or WebP.
+if (
+  imageUrl &&
+  ["assets.ctfassets.net", "images.ctfassets.net"].includes(
+    imageUrl.hostname
+  ) &&
+  /\.(?:avif|webp)$/iv.test(imageUrl.pathname)
+) {
+  imageUrl.hostname = "images.ctfassets.net";
+  imageUrl.searchParams.set("fm", "jpg");
+}
+const sharingImageAlt = image ? imageAlt || title : t("common.siteName");
+const twitterCard = article && image ? "summary_large_image" : "summary";
 ---
 
 <meta charset="utf-8" />
@@ -46,9 +63,13 @@ const imageUrl = normalizeProtocolRelativeUrl(image);
 <meta property="og:type" content={article ? "article" : "website"} />
 <meta property="og:locale" content="en_GB" />
 <meta property="og:site_name" content={t("common.siteName")} />
-{imageUrl && <meta property="og:image" content={imageUrl} />}
-{imageUrl && <meta property="og:image:alt" content={imageAlt ?? title} />}
-<meta name="twitter:card" content="summary" />
+{imageUrl && <meta property="og:image" content={imageUrl.href} />}
+{imageUrl && <meta property="og:image:alt" content={sharingImageAlt} />}
+{article && publishDate && (
+  <meta property="article:published_time" content={publishDate.toISOString()} />
+)}
+<meta name="twitter:card" content={twitterCard} />
 <meta name="twitter:title" content={title} />
 {description && <meta name="twitter:description" content={description} />}
-{imageUrl && <meta name="twitter:image" content={imageUrl} />}
+{imageUrl && <meta name="twitter:image" content={imageUrl.href} />}
+{imageUrl && <meta name="twitter:image:alt" content={sharingImageAlt} />}
