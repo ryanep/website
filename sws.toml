@@ -24,6 +24,15 @@ headers.Cache-Control = "no-cache"
 source = "/mobile-navigation.js"
 headers.Cache-Control = "no-cache"
 
+# Astro fingerprints its generated assets; the sprite route hashes its SVG content.
+[[advanced.headers]]
+source = "/_astro/**"
+headers.Cache-Control = "public, max-age=31536000, immutable"
+
+[[advanced.headers]]
+source = "/icons/*.svg"
+headers.Cache-Control = "public, max-age=31536000, immutable"
+
 [[advanced.headers]]
 source = "/blog/rss.xml"
 headers.Content-Type = "application/rss+xml; charset=utf-8"
