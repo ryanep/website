@@ -85,7 +85,8 @@
     "$type": "color",
     "action-hover-foreground": { "$value": "{palette.white}" },
     "bubble": { "$value": "{palette.black}" },
-    "focus": { "$value": "{palette.brand}" },
+    "focus": { "$value": "{palette.black}" },
+    "focus-contrast": { "$value": "{palette.white}" },
     "skip-link": { "$value": "{palette.brand}" },
     "on-brand": { "$value": "{palette.white}" },
     "blockquote": { "$value": "{palette.neutral.400}" }

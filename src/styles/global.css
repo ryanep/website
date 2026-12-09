@@ -3,6 +3,12 @@
 
 @layer base {
   *:focus-visible {
-    @apply outline-none ring-2 ring-focus ring-offset-2;
+    @apply ring-2 ring-focus outline-2 outline-offset-2 outline-focus-contrast;
+  }
+
+  @media (forced-colors: active) {
+    *:focus-visible {
+      outline-color: Highlight;
+    }
   }
 }

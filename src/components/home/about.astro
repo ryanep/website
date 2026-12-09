@@ -36,7 +36,7 @@ const { description, heading, image } = Astro.props;
     <Spacer size="small" />
 
     <div class="mx-auto max-w-4xl text-lg font-medium">
-      <Markdown source={description} />
+      <Markdown source={description} headingBase={3} />
     </div>
   </Wrap>
 </Section>

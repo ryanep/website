@@ -22,7 +22,7 @@ const bubbles = generateBubbles(14);
         class="drift size-16 rounded-sm bg-bubble opacity-10"
         style={{
           "--drift": `${8 + bubble.size * 2}px`,
-          "--duration": `${9 + (bubble.id % 5) * 2}s`,
+          "--duration": `${3 + (bubble.id % 5) * 0.5}s`,
           "--scale": 0.8 + bubble.size * 0.06,
           "--direction": bubble.id % 2 ? -1 : 1,
         }}
@@ -36,7 +36,7 @@ const bubbles = generateBubbles(14);
   }
   @media (prefers-reduced-motion: no-preference) {
     .drift {
-      animation: drift var(--duration) ease-in-out infinite;
+      animation: drift var(--duration) ease-in-out both;
     }
     @supports (animation-timeline: scroll()) {
       .bubble {

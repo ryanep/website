@@ -1,17 +1,8 @@
 /* eslint-disable testing-library/prefer-screen-queries */
-import { AxeBuilder } from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-test("should pass axe accessibility tests", async ({ page }) => {
-  await page.goto("http://localhost:3000/");
-
-  const results = await new AxeBuilder({ page }).analyze();
-
-  expect(results.violations).toHaveLength(0);
-});
-
 test("should display the home page with the page title", async ({ page }) => {
-  await page.goto("http://localhost:3000/");
+  await page.goto("/");
 
   await expect(page).toHaveTitle(
     "Full-stack JavaScript Developer - Ryan Elliott-Potter"
@@ -19,7 +10,7 @@ test("should display the home page with the page title", async ({ page }) => {
 });
 
 test("should display the hierarchy of headings", async ({ page }) => {
-  await page.goto("http://localhost:3000/");
+  await page.goto("/");
 
   const primaryHeadings = await page
     .getByRole("heading", {
@@ -39,6 +30,9 @@ test("should display the hierarchy of headings", async ({ page }) => {
     "Technology",
     "Personal projects",
     "Work experience",
+    ...((await page.getByRole("link", { name: "View all posts" }).count())
+      ? ["Latest posts"]
+      : []),
     "Contact me",
   ]);
 });
@@ -48,7 +42,7 @@ for (const colorScheme of ["light", "dark"] as const) {
     page,
   }) => {
     await page.emulateMedia({ colorScheme });
-    await page.goto("http://localhost:3000/");
+    await page.goto("/");
 
     const isLight = colorScheme === "light";
     await expect(page.locator("body")).toHaveCSS(

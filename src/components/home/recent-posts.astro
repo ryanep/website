@@ -33,6 +33,7 @@ const { description, heading, posts, viewAllText } = Astro.props;
     <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
       {posts.map((post) => (
         <BlogPostCard
+          headingLevel="h3"
           name={post.name}
           summary={post.summary}
           thumbnail={post.thumbnail}

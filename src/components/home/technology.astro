@@ -29,17 +29,19 @@ const { description, heading, items } = Astro.props;
     <p class="mx-auto max-w-3xl text-lg font-medium">{description}</p>
     <Spacer size="large" />
 
-    <ul class="flex flex-wrap justify-center gap-4">
-      {items.map((item) => (
+    <ul class="flex flex-wrap justify-center gap-4" role="list">
+      {items.map((item, index) => (
         <li>
           <button
             aria-label={item.name}
-            class="group relative flex aspect-square w-18 cursor-default items-center justify-center rounded-lg border-none p-0"
+            class="flex aspect-square w-18 cursor-pointer items-center justify-center rounded-lg p-0"
+            popovertarget={`technology-label-${index}`}
             style={{ backgroundColor: item.colour }}
+            title={item.name}
             type="button"
           >
             <Icon
-              alt={item.icon.alt}
+              alt=""
               class="size-auto max-w-8 max-h-8"
               height={item.icon.height}
               href={item.icon.href}
@@ -47,17 +49,26 @@ const { description, heading, items } = Astro.props;
               width={item.icon.width}
               sizes="32px"
             />
-
-            <div
-              aria-hidden="true"
-              class="invisible absolute bottom-full left-1/2 -translate-x-1/2 rounded-sm bg-tooltip-surface p-1 px-2 text-sm text-tooltip-foreground opacity-0 shadow transition-all group-hover:visible group-hover:mb-1 group-hover:opacity-100 group-focus-visible:visible group-focus-visible:mb-1 group-focus-visible:opacity-100"
-              role="tooltip"
-            >
-              {item.name}
-            </div>
           </button>
+          <div
+            class="technology-label max-w-[calc(100vw-2rem)] rounded-md bg-tooltip-surface px-3 py-2 text-sm font-medium text-tooltip-foreground shadow"
+            id={`technology-label-${index}`}
+            popover="auto"
+          >
+            {item.name}
+          </div>
         </li>
       ))}
     </ul>
   </Wrap>
 </Section>
+
+<style>
+  @supports (position-area: block-start) {
+    .technology-label {
+      margin: 0 0 0.5rem;
+      position-area: block-start;
+      position-try-fallbacks: flip-block;
+    }
+  }
+</style>
