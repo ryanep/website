@@ -3,11 +3,12 @@ import { renderMarkdown } from "@/lib/markdown";
 
 interface Props {
   source: string;
+  headingBase?: 2 | 3;
 }
-const { source } = Astro.props;
+const { source, headingBase } = Astro.props;
 ---
 
 <div
   class="text-lg **:last:**:mb-0 [&_h1]:text-4xl [&_h1]:font-bold [&_h1]:mb-4 [&_h2]:text-3xl [&_h2]:font-bold [&_h2]:mb-4 [&_h3]:text-2xl [&_h3]:font-bold [&_h3]:mb-4 [&_ul]:list-disc [&_ul]:pl-7 [&_ul]:mb-6 [&_ol]:list-decimal [&_ol]:pl-7 [&_ol]:mb-6 [&_hr]:mb-6 [&_hr]:border-divider [&_p]:mb-6 [&_img]:mb-6 [&_img]:rounded-md [&_a]:underline [&_blockquote]:border-l-4 [&_blockquote]:pl-4 [&_blockquote]:border-blockquote"
-  set:html={renderMarkdown(source)}
+  set:html={renderMarkdown(source, headingBase)}
 />

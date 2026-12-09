@@ -3,6 +3,7 @@ import { Image } from "@/components/ui";
 
 interface Props {
   readonly name: string;
+  readonly headingLevel: "h2" | "h3";
   readonly summary: string;
   readonly thumbnail: {
     alt: string;
@@ -11,7 +12,7 @@ interface Props {
   readonly url: string;
 }
 
-const { name, summary, thumbnail, url } = Astro.props;
+const { name, headingLevel: Heading, summary, thumbnail, url } = Astro.props;
 ---
 
 <article>
@@ -28,7 +29,7 @@ const { name, summary, thumbnail, url } = Astro.props;
       sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 320px"
     />
 
-    <h3 class="mb-2 text-xl font-bold">{name}</h3>
+    <Heading class="mb-2 text-xl font-bold">{name}</Heading>
 
     <p class="font-medium">{summary}</p>
   </a>

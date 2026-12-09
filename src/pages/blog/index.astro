@@ -16,6 +16,7 @@ const blogPosts = await getBlogPosts();
     <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
       {blogPosts.map((post) => (
         <BlogPostCard
+          headingLevel="h2"
           name={post.name}
           summary={post.summary}
           thumbnail={post.thumbnail}

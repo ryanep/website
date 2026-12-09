@@ -4,22 +4,38 @@ interface Props {
     title: string;
     url: string;
   }[];
+  readonly mobile?: boolean;
 }
 
-const { links } = Astro.props;
+const { links, mobile = false } = Astro.props;
 ---
 
-<nav class="h-full">
-  <ul class="flex h-full gap-8">
-    {links.map((link) => (
-      <li>
-        <a
-          class="flex h-full items-center text-base font-bold text-on-brand no-underline transition-colors hover:underline"
-          href={link.url}
-        >
-          {link.title}
-        </a>
-      </li>
-    ))}
+<nav aria-label="Primary">
+  <ul class:list={["flex", mobile ? "flex-col" : "justify-end gap-x-8"]}>
+    {links.map((link) => {
+      const isCurrent = Astro.url.pathname === link.url;
+      return (
+        <li>
+          <a
+            aria-current={isCurrent ? "page" : undefined}
+            class:list={[
+              "flex items-center no-underline motion-safe:transition-colors",
+              mobile
+                ? "min-h-17 gap-3 text-[clamp(1.6875rem,8.4vw,2.125rem)] leading-tight font-[640] tracking-[-0.045em] text-foreground hover:text-foreground-muted active:text-foreground-muted aria-[current=page]:text-foreground-muted"
+                : "min-h-16 text-base font-bold text-on-brand hover:underline aria-[current=page]:underline",
+            ]}
+            href={link.url}
+          >
+            {link.title}
+            {mobile && isCurrent && (
+              <span
+                aria-hidden="true"
+                class="size-1.5 shrink-0 rounded-full bg-current"
+              />
+            )}
+          </a>
+        </li>
+      );
+    })}
   </ul>
 </nav>

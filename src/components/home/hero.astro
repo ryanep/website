@@ -9,9 +9,9 @@ interface Props {
 const { heading, description } = Astro.props;
 ---
 
-<div class="sticky flex h-[400px] flex-row items-center overflow-hidden bg-brand-surface text-on-brand transition-colors">
+<div class="relative flex min-h-[336px] items-center bg-brand-surface py-8 text-on-brand transition-colors sm:pt-0 sm:pb-16">
   <Bubbles />
-  <Wrap className="flex flex-col items-center">
+  <Wrap className="relative flex w-full flex-col items-center">
     <div class="text-center">
       <Heading text={heading} type="h1" />
     </div>

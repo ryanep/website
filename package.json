@@ -15,7 +15,7 @@
     "format:check": "prettier --check .",
     "lighthouse": "lhci autorun --failOnUploadFailure=true",
     "prelint": "npm run tokens:build",
-    "lint": "eslint .",
+    "lint": "eslint . && eslint --no-ignore public/mobile-navigation.js",
     "prepare": "husky",
     "release": "semantic-release",
     "start": "serve -p 3000 ./dist",

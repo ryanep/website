@@ -35,16 +35,12 @@ const jsonLd = {
   image={image}
   jsonLd={jsonLd}
 >
+  <Header isNavEnabled isWithBackground />
   <main id="main" tabindex="-1">
-    <div class="relative">
-      <div class="absolute z-10 w-full">
-        <Header isNavEnabled />
-      </div>
-      <HeadingBanner
-        description={t("home.headingBanner.description")}
-        heading={t("home.headingBanner.heading")}
-      />
-    </div>
+    <HeadingBanner
+      description={t("home.headingBanner.description")}
+      heading={t("home.headingBanner.heading")}
+    />
     <div>
       <AboutBanner
         description={t("home.aboutBanner.description")}
