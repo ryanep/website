@@ -120,6 +120,10 @@ docker run --rm --read-only --cap-drop ALL \
 
 The final image uses a non-root, statically linked web server and serves pre-compressed Brotli and gzip assets. The Contentful endpoint is supplied as a build secret and is not included in the runtime image.
 
+### Asset caching
+
+The server caches Astro's fingerprinted `/_astro/` assets and the content-hashed `/icons/` SVG sprites for one year with `Cache-Control: public, max-age=31536000, immutable`. A change produces a new URL. HTML, RSS, sitemaps, the favicon and the fixed-name mobile navigation script continue to revalidate. Keep assets with stable filenames outside these generated directories.
+
 ## Screenshot
 
 ![Ryanep Website Screenshot](docs/screenshot.png)
