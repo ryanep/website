@@ -1,4 +1,4 @@
-import { getHomePageData } from "@/lib/contentful/home";
+import { getHomePageData } from "@/lib/home";
 import type { APIRoute } from "astro";
 
 export const getStaticPaths = async () => {

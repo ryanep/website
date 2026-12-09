@@ -1,9 +1,0 @@
-# import BlogPost from '../fragments/blog-post.graphql'
-
-query getBlogPost($slug: String!) {
-  blogPostCollection(where: { slug: $slug }) {
-    items {
-      ...BlogPost
-    }
-  }
-}

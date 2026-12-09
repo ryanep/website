@@ -2,12 +2,12 @@
 import { ContentLayout } from "@/layouts";
 import { Markdown } from "@/components/ui";
 import { t } from "@/lib/translations";
-import { createGraphqlClient } from "@/lib/contentful/client";
-import { parseUses } from "@/lib/contentful/parsers/uses";
+import { getEntry } from "astro:content";
 
-const { content, name, publishedAt } = parseUses(
-  await createGraphqlClient().getUses()
-);
+const entry = await getEntry("pages", "uses");
+if (!entry) throw new Error("Missing Uses page");
+const { name, publishedAt } = entry.data;
+const content = entry.body ?? "";
 ---
 
 <ContentLayout

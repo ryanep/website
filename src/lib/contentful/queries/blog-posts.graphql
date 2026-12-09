@@ -1,7 +1,0 @@
-query getBlogPostSlugs {
-  blogPostCollection {
-    items {
-      slug
-    }
-  }
-}

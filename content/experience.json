@@ -1,0 +1,226 @@
+[
+  {
+    "id": "3lNThb9TrsV2MWqQBlRRUq",
+    "name": "Plus Platform",
+    "companyName": "Plus Platform",
+    "role": "Contract JavaScript Developer",
+    "description": null,
+    "colour": "#14cc96",
+    "startDate": "2025-12-08T00:00:00.000Z",
+    "endDate": null,
+    "icon": {
+      "alt": "Plus Platform Logo",
+      "url": "assets/plus-platform.svg",
+      "width": 280,
+      "height": 238
+    }
+  },
+  {
+    "id": "5Tp4tUFM3G9aKUbOlJ3QEH",
+    "name": "Track24",
+    "companyName": "Track24",
+    "role": "Contract JavaScript Developer",
+    "description": null,
+    "colour": "#10353c",
+    "startDate": "2025-09-09T00:00:00.000Z",
+    "endDate": "2025-12-05T00:00:00.000Z",
+    "icon": {
+      "alt": "Track24 Logo",
+      "url": "assets/track24.svg",
+      "width": 125,
+      "height": 125
+    }
+  },
+  {
+    "id": "2OxQ3q7EYcnHUUn61Q6HoF",
+    "name": "Fathom",
+    "companyName": "Fathom",
+    "role": "Contract JavaScript Developer",
+    "description": null,
+    "colour": "#85b231",
+    "startDate": "2025-01-27T00:00:00.000Z",
+    "endDate": "2025-08-01T00:00:00.000Z",
+    "icon": {
+      "alt": "Fathom Logo",
+      "url": "assets/fathom.svg",
+      "width": 107,
+      "height": 195
+    }
+  },
+  {
+    "id": "4k0ppfIqWpSV7zUoFgvG8M",
+    "name": "GMSL (2023)",
+    "companyName": "GMSL",
+    "role": "Contract JavaScript Developer",
+    "description": null,
+    "colour": "#cd7d28",
+    "startDate": "2023-10-09T00:00:00.000Z",
+    "endDate": "2025-01-24T00:00:00.000Z",
+    "icon": {
+      "alt": "GMSL Logo",
+      "url": "assets/gmsl.svg",
+      "width": 40,
+      "height": 70
+    }
+  },
+  {
+    "id": "5uhoss2PIfK1nYpukneJqE",
+    "name": "Avion",
+    "companyName": "Avion",
+    "role": "Contract JavaScript Developer",
+    "description": null,
+    "colour": "#8f22d8",
+    "startDate": "2023-03-28T00:00:00.000Z",
+    "endDate": "2023-07-28T00:00:00.000Z",
+    "icon": {
+      "alt": "Avion Logo",
+      "url": "assets/avion-logo.svg",
+      "width": 19,
+      "height": 19
+    }
+  },
+  {
+    "id": "1VrXWWXhYwloi3zfKhHxsp",
+    "name": "RS Components (2022)",
+    "companyName": "RS Components",
+    "role": "Contract JavaScript Developer",
+    "description": null,
+    "colour": "#ff0000",
+    "startDate": "2022-05-23T00:00:00.000Z",
+    "endDate": "2023-09-29T00:00:00.000Z",
+    "icon": {
+      "alt": "RS Logo",
+      "url": "assets/rs-logo.svg",
+      "width": 401,
+      "height": 285
+    }
+  },
+  {
+    "id": "6gvfnrmlXJfX6bpwdfLJNG",
+    "name": "Babylon Health",
+    "companyName": "Babylon Health",
+    "role": "Contract JavaScript Developer",
+    "description": "Test",
+    "colour": "#d1378c",
+    "startDate": "2021-11-17T00:00:00.000Z",
+    "endDate": "2022-05-13T00:00:00.000Z",
+    "icon": {
+      "alt": "Babylon Health Logo",
+      "url": "assets/babylon.svg",
+      "width": 599,
+      "height": 510
+    }
+  },
+  {
+    "id": "4gLvoS8SDmxQrB5RjGoCRk",
+    "name": "GMSL",
+    "companyName": "GMSL",
+    "role": "Contract JavaScript Developer",
+    "description": null,
+    "colour": "#cd7d28",
+    "startDate": "2020-04-27T00:00:00.000Z",
+    "endDate": "2021-10-29T00:00:00.000Z",
+    "icon": {
+      "alt": "GMSL Logo",
+      "url": "assets/gmsl.svg",
+      "width": 40,
+      "height": 70
+    }
+  },
+  {
+    "id": "3LSjD1W48ZZjjRoUmwrRzY",
+    "name": "Eurostar",
+    "companyName": "Eurostar",
+    "role": "Contract JavaScript Developer",
+    "description": null,
+    "colour": "#0b3283",
+    "startDate": "2019-04-01T00:00:00.000Z",
+    "endDate": "2020-04-01T00:00:00.000Z",
+    "icon": {
+      "alt": "Eurostar Logo",
+      "url": "assets/eurostar-logo.svg",
+      "width": 260,
+      "height": 260
+    }
+  },
+  {
+    "id": "23iDEMhJ9BIB6gvpKrpUqh",
+    "name": "RS Components",
+    "companyName": "RS Components",
+    "role": "Contract JavaScript Developer",
+    "description": null,
+    "colour": "#ff0000",
+    "startDate": "2018-01-28T00:00:00.000Z",
+    "endDate": "2019-03-31T00:00:00.000Z",
+    "icon": {
+      "alt": "RS Logo",
+      "url": "assets/rs-logo.svg",
+      "width": 401,
+      "height": 285
+    }
+  },
+  {
+    "id": "7cxwD5udFfhEJCXAKW9Cc4",
+    "name": "Compare The Market",
+    "companyName": "Compare The Market",
+    "role": "Contract JavaScript Developer",
+    "description": null,
+    "colour": "#303775",
+    "startDate": "2017-10-09T00:00:00.000Z",
+    "endDate": "2018-01-26T00:00:00.000Z",
+    "icon": {
+      "alt": "Compare The Market Logo",
+      "url": "assets/ctm-logo.svg",
+      "width": 264,
+      "height": 199
+    }
+  },
+  {
+    "id": "5JSiRequH1ECkkbwRNwHjk",
+    "name": "MMT Digital",
+    "companyName": "MMT Digital",
+    "role": "JavaScript Developer",
+    "description": null,
+    "colour": "#ee2e24",
+    "startDate": "2014-05-12T00:00:00.000Z",
+    "endDate": "2017-10-16T00:00:00.000Z",
+    "icon": {
+      "alt": "MMT Digital Logo",
+      "url": "assets/mmt-logo.svg",
+      "width": 196,
+      "height": 126
+    }
+  },
+  {
+    "id": "Bjap8I8qiCQM6Rj0sDIG2",
+    "name": "in.house.media",
+    "companyName": "in.house.media",
+    "role": "Front-end Developer",
+    "description": null,
+    "colour": "#f47822",
+    "startDate": "2012-12-31T00:00:00.000Z",
+    "endDate": "2014-05-31T00:00:00.000Z",
+    "icon": {
+      "alt": "in.house.media Logo",
+      "url": "assets/ihm-logo.svg",
+      "width": 256,
+      "height": 256
+    }
+  },
+  {
+    "id": "7M9J4p1E6tBW7gkyJxJPaf",
+    "name": "Raffenday",
+    "companyName": "Raffenday",
+    "role": "Front-end Developer",
+    "description": null,
+    "colour": "#a52539",
+    "startDate": "2012-07-31T00:00:00.000Z",
+    "endDate": "2014-01-01T00:00:00.000Z",
+    "icon": {
+      "alt": "Raffenday Logo",
+      "url": "assets/raffenday-logo.svg",
+      "width": 268,
+      "height": 279
+    }
+  }
+]
