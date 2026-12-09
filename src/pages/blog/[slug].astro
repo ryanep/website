@@ -43,7 +43,7 @@ const readTime = Math.ceil(content.trim().split(/\s+/v).length / 200);
 >
   <main class="mx-auto max-w-3xl" id="main" tabindex="-1">
     <div class="mb-12 text-center">
-      <h1 class="mb-4 text-6xl font-black">{name}</h1>
+      <h1 class="mb-4 text-4xl font-black sm:text-6xl">{name}</h1>
       <p class="font-medium">
         {t("blog.header.published", { date: publishDate })} -{" "}
         {t("blog.header.averageReadTime", { count: readTime })}

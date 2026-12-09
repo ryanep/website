@@ -47,6 +47,24 @@ Browser theme colours and favicon colours use the same token resolver. Their exi
 
 The pull request workflow validates tokens and runs `npm run test:integration -- tests/design-tokens.spec.ts` without a Contentful connection.
 
+### Accessibility testing
+
+After building and starting the site, run `npm run test:integration`. The route tests expect the static site at `http://localhost:3000`; set `PLAYWRIGHT_BASE_URL` to use a different preview server. Install Chromium with `npx playwright install chromium` if needed.
+
+The suite checks axe rules, keyboard navigation, focus, and reflow at 320 CSS pixels in both colour schemes, including a published blog post and the expanded work experience disclosure when available. Token tests separately check contrast for semantic text and focus colours.
+
+The full-screen mobile menu uses a native modal dialog and declarative invoker commands, with a small same-origin compatibility script for browsers that support dialogs but not the commands. Tests cover focus containment and restoration, Escape, touch, enlarged text, reduced motion and switching to desktop navigation. The trusted pull request workflow runs the full suite against its production build; locally, `PLAYWRIGHT_SERVE_BUILD=1 npm run test:integration` can start the built site automatically.
+
+Before releasing changes to page templates or CMS content, also check:
+
+- Keyboard-only navigation: the skip link, links and experience disclosure are reachable in a logical order, with visible focus that is not clipped or obscured.
+- Screen reader navigation: page titles, banner, navigation, main and footer landmarks, heading hierarchy, current page, link names, technology names and disclosure state are announced meaningfully.
+- At 400% browser zoom and 200% text enlargement, content remains readable without horizontal page scrolling or overlapping controls.
+- On touch devices, the mobile menu and technology name disclosures can be opened and dismissed without hover, and links are easy to activate.
+- Both system colour schemes, forced colours and reduced motion preserve usability and focus visibility. Decorative automatic motion ends within five seconds and is disabled for reduced motion.
+
+Automated checks cover selected accessibility requirements and cannot establish WCAG 2.2 AA conformance on their own.
+
 ### Performance checks
 
 [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci) audits the production static site with mobile emulation. Configure the same Contentful endpoint used for development, and install Chrome or Chromium, then run:

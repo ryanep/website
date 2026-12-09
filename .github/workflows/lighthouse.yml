@@ -55,6 +55,16 @@ jobs:
         name: Run Lighthouse
         run: npm run lighthouse
 
+      - if: steps.contentful.outputs.available == 'true'
+        name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - env:
+          PLAYWRIGHT_SERVE_BUILD: "1"
+        if: steps.contentful.outputs.available == 'true'
+        name: Verify rendered website accessibility
+        run: npm run test:integration -- --reporter=line
+
       - if: always() && (steps.lighthouse.outcome == 'success' || steps.lighthouse.outcome == 'failure')
         name: Save Lighthouse reports
         uses: actions/upload-artifact@v4

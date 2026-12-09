@@ -1,9 +1,12 @@
 ---
-import { BaseLayout } from "@/layouts";
+import { ContentLayout } from "@/layouts";
 ---
 
-<BaseLayout title="404 - Page not found" noindex>
+<ContentLayout title="404 - Page not found" noindex>
   <main id="main" tabindex="-1">
-    <h1>404 - Page not found</h1>
+    <h1 class="mb-4 text-4xl font-black">404 - Page not found</h1>
+    <a class="underline" href="/">
+      Return home
+    </a>
   </main>
-</BaseLayout>
+</ContentLayout>

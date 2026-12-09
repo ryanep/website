@@ -15,7 +15,8 @@
     "timeline-marker": { "$value": "{palette.neutral.500}" },
     "action-border": { "$value": "{palette.brand-dark}" },
     "action-foreground": { "$value": "{palette.neutral.300}" },
-    "action-hover-surface": { "$value": "{palette.brand-dark}" }
+    "action-hover-surface": { "$value": "{palette.brand-dark}" },
+    "navigation-highlight": { "$value": "{palette.white}" }
   },
   "asset": {
     "$type": "color",
