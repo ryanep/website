@@ -1,9 +1,8 @@
 import { expect, test } from "@playwright/test";
 import { z } from "zod";
-import translations from "../src/locales/en-GB/translations.json" with { type: "json" };
 
 const site = "https://www.ryanep.com";
-const profileImage = `https:${translations["home.aboutBanner.imageUrl"]}`;
+const profileImage = /^https:\/\/w{3}\.ryanep\.com\/_astro\/me\.[\w\-]+\.jpg$/v;
 
 for (const route of ["/", "/blog/", "/now/", "/uses/"]) {
   test(`${route} shares a canonical URL and profile image`, async ({
@@ -50,12 +49,10 @@ for (const route of ["/", "/blog/", "/now/", "/uses/"]) {
 
 test("a published article shares its own thumbnail and publication date", async ({
   page,
+  request,
 }) => {
-  await page.goto("/blog/");
-  const post = page.locator("main article a").first();
-  test.skip((await post.count()) === 0, "No published blog posts");
-  const route = await post.getAttribute("href");
-  await post.click();
+  const route = "/blog/introduction/";
+  await page.goto(route);
 
   const structuredData = z
     .object({ datePublished: z.string(), image: z.string() })
@@ -72,25 +69,17 @@ test("a published article shares its own thumbnail and publication date", async 
     .getAttribute("alt");
   expect(thumbnailAlt).toBeTruthy();
   expect(structuredData.image).toMatch(/^https:\/\//v);
-  expect(structuredData.image).not.toBe(profileImage);
+  expect(structuredData.image).not.toMatch(profileImage);
   expect(structuredData.datePublished).toMatch(/^\d{4}-\d{2}-\d{2}T/v);
-  const thumbnailUrl = new URL(structuredData.image);
   const sharingImage = new URL(
     (await page.locator('meta[property="og:image"]').getAttribute("content")) ??
       ""
   );
-  expect(sharingImage.pathname).toBe(thumbnailUrl.pathname);
-  if (
-    ["assets.ctfassets.net", "images.ctfassets.net"].includes(
-      thumbnailUrl.hostname
-    ) &&
-    /\.(?:avif|webp)$/iv.test(thumbnailUrl.pathname)
-  ) {
-    expect(sharingImage.hostname).toBe("images.ctfassets.net");
-    expect(sharingImage.searchParams.get("fm")).toBe("jpg");
-  } else {
-    expect(sharingImage.href).toBe(thumbnailUrl.href);
-  }
+  expect(sharingImage.origin).toBe(site);
+  expect(sharingImage.pathname).toMatch(/^\/_astro\/introduction\..+\.jpe?g$/v);
+  const preview = await request.get(sharingImage.pathname);
+  expect(preview.ok()).toBe(true);
+  expect(preview.headers()["content-type"]).toBe("image/jpeg");
 
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     "href",

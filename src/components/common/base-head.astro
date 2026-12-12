@@ -1,36 +1,12 @@
 ---
 import { browserThemeColors } from "@/lib/design-tokens";
 import { t } from "@/lib/translations";
-import { normalizeProtocolRelativeUrl } from "@/lib/url";
+import { resolveMetadata, type MetadataProps } from "@/lib/metadata";
 
-interface Props {
-  title: string;
-  description?: string;
-  image?: string;
-  imageAlt?: string;
-  article?: boolean;
-  publishDate?: Date;
-  noindex?: boolean;
-}
-const { title, description, image, imageAlt, article, publishDate, noindex } =
-  Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const defaultImage = noindex ? undefined : t("home.aboutBanner.imageUrl");
-const sharingImage = normalizeProtocolRelativeUrl(image || defaultImage);
-const imageUrl = sharingImage ? new URL(sharingImage, Astro.site) : undefined;
-// Social preview crawlers have broader support for JPEG than AVIF or WebP.
-if (
-  imageUrl &&
-  ["assets.ctfassets.net", "images.ctfassets.net"].includes(
-    imageUrl.hostname
-  ) &&
-  /\.(?:avif|webp)$/iv.test(imageUrl.pathname)
-) {
-  imageUrl.hostname = "images.ctfassets.net";
-  imageUrl.searchParams.set("fm", "jpg");
-}
-const sharingImageAlt = image ? imageAlt || title : t("common.siteName");
-const twitterCard = article && image ? "summary_large_image" : "summary";
+type Props = MetadataProps;
+const { title, description, article, noindex } = Astro.props;
+const { canonical, image, imageAlt, publishedTime, twitterCard } =
+  await resolveMetadata(Astro.props, Astro.url, Astro.site);
 ---
 
 <meta charset="utf-8" />
@@ -63,13 +39,17 @@ const twitterCard = article && image ? "summary_large_image" : "summary";
 <meta property="og:type" content={article ? "article" : "website"} />
 <meta property="og:locale" content="en_GB" />
 <meta property="og:site_name" content={t("common.siteName")} />
-{imageUrl && <meta property="og:image" content={imageUrl.href} />}
-{imageUrl && <meta property="og:image:alt" content={sharingImageAlt} />}
-{article && publishDate && (
-  <meta property="article:published_time" content={publishDate.toISOString()} />
+{publishedTime && (
+  <meta property="article:published_time" content={publishedTime} />
 )}
 <meta name="twitter:card" content={twitterCard} />
 <meta name="twitter:title" content={title} />
 {description && <meta name="twitter:description" content={description} />}
-{imageUrl && <meta name="twitter:image" content={imageUrl.href} />}
-{imageUrl && <meta name="twitter:image:alt" content={sharingImageAlt} />}
+{image && (
+  <>
+    <meta property="og:image" content={image} />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:image" content={image} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+  </>
+)}

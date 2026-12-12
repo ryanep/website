@@ -1,13 +1,17 @@
 ---
+import { t } from "@/lib/translations";
+
 interface Props {
-  readonly links: {
-    title: string;
-    url: string;
-  }[];
   readonly mobile?: boolean;
 }
 
-const { links, mobile = false } = Astro.props;
+const { mobile = false } = Astro.props;
+const links = [
+  { title: t("navigation.home"), url: "/" },
+  { title: t("navigation.blog"), url: "/blog/" },
+  { title: t("navigation.now"), url: "/now/" },
+  { title: t("navigation.uses"), url: "/uses/" },
+];
 ---
 
 <nav aria-label="Primary">

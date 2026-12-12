@@ -1,27 +1,21 @@
 ---
 import { Heading, Icon, Section, Spacer, Wrap } from "@/components/ui";
 import { t } from "@/lib/translations";
+import { formatMonthYear } from "@/lib/date";
+import type { IconItem } from "./types";
+
+interface WorkItem extends IconItem {
+  companyName: string;
+  endDate?: string;
+  role: string;
+  startDate: string;
+}
 
 interface Props {
   readonly description: string;
   readonly expandButtonText: string;
   readonly heading: string;
-  readonly items: {
-    colour: string;
-    companyName: string;
-    endDate: string | undefined;
-    icon: {
-      alt: string;
-      height: number;
-      href?: string;
-      url: string;
-      width: number;
-    };
-    id: string;
-    name: string;
-    role: string;
-    startDate: string;
-  }[];
+  readonly items: WorkItem[];
 }
 
 const { description, expandButtonText, heading, items } = Astro.props;
@@ -38,58 +32,46 @@ const MAX_ITEM_COUNT = 9;
       <div class="relative">
         <div class="absolute left-1/2 h-full w-1 -translate-x-1/2 rounded bg-timeline-line"></div>
         <div id="experience-items" class="flex flex-col gap-4">
-          {items.map((work, index) => {
-            const startDate = new Date(work.startDate);
-            const endDate = work.endDate ? new Date(work.endDate) : undefined;
-            const dateFormatter = new Intl.DateTimeFormat("en", {
-              month: "short",
-              year: "numeric",
-            });
-            const formattedStartDate = dateFormatter.format(startDate);
-            const formattedEndDate = work.endDate
-              ? dateFormatter.format(endDate)
-              : undefined;
+          {items.map((work, index) => (
+            <article
+              data-extra={index >= MAX_ITEM_COUNT ? "true" : undefined}
+              class="group relative z-10 text-left md:-mt-16 md:w-1/2 first:md:mt-0 odd:md:pr-4 even:md:ml-auto even:md:pl-4"
+            >
+              <div class="rounded-xl bg-surface-raised p-4 shadow transition-colors">
+                <header class="mb-3 flex flex-row flex-wrap items-center md:flex-nowrap">
+                  <div
+                    class="mr-3 flex aspect-square size-11 items-center justify-center rounded-md"
+                    style={{ backgroundColor: work.colour }}
+                  >
+                    <Icon
+                      alt={work.icon.alt}
+                      class="block max-h-6 max-w-[24px] opacity-80 brightness-200"
+                      height={work.icon.height}
+                      href={work.icon.href}
+                      src={work.icon.url}
+                      width={work.icon.width}
+                      sizes="24px"
+                    />
+                  </div>
 
-            return (
-              <article
-                data-extra={index >= MAX_ITEM_COUNT ? "true" : undefined}
-                class="group relative z-10 text-left md:-mt-16 md:w-1/2 first:md:mt-0 odd:md:pr-4 even:md:ml-auto even:md:pl-4"
-              >
-                <div class="rounded-xl bg-surface-raised p-4 shadow transition-colors">
-                  <header class="mb-3 flex flex-row flex-wrap items-center md:flex-nowrap">
-                    <div
-                      class="mr-3 flex aspect-square size-11 items-center justify-center rounded-md"
-                      style={{ backgroundColor: work.colour }}
-                    >
-                      <Icon
-                        alt={work.icon.alt}
-                        class="block max-h-6 max-w-[24px] opacity-80 brightness-200"
-                        height={work.icon.height}
-                        href={work.icon.href}
-                        src={work.icon.url}
-                        width={work.icon.width}
-                        sizes="24px"
-                      />
-                    </div>
+                  <div>
+                    <h3 class="grow text-xl font-bold">{work.companyName}</h3>
 
-                    <div>
-                      <h3 class="grow text-xl font-bold">{work.companyName}</h3>
+                    <p class="w-full shrink-0 text-sm font-medium md:w-auto text-foreground-muted">
+                      {formatMonthYear(work.startDate)} -{" "}
+                      {work.endDate
+                        ? formatMonthYear(work.endDate)
+                        : t("home.workExperienceBanner.present")}
+                    </p>
+                  </div>
+                </header>
 
-                      <p class="w-full shrink-0 text-sm font-medium md:w-auto text-foreground-muted">
-                        {formattedStartDate} -{" "}
-                        {formattedEndDate ??
-                          t("home.workExperienceBanner.present")}
-                      </p>
-                    </div>
-                  </header>
+                <p class="text-base font-medium leading-none">{work.role}</p>
 
-                  <p class="text-base font-medium leading-none">{work.role}</p>
-
-                  <div class="md:absolute md:top-1/2 md:size-3 md:rounded-full md:bg-timeline-marker md:group-odd:right-0 md:group-odd:translate-x-1/2 md:group-even:left-0 md:group-even:-translate-x-1/2" />
-                </div>
-              </article>
-            );
-          })}
+                <div class="md:absolute md:top-1/2 md:size-3 md:rounded-full md:bg-timeline-marker md:group-odd:right-0 md:group-odd:translate-x-1/2 md:group-even:left-0 md:group-even:-translate-x-1/2" />
+              </div>
+            </article>
+          ))}
         </div>
       </div>
       {items.length > MAX_ITEM_COUNT && (

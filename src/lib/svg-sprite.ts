@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { optimize } from "svgo";
 import type { CustomPlugin } from "svgo";
 
-interface IconSource {
+export interface IconSource {
   readonly height: number;
   readonly url: string;
   readonly width: number;

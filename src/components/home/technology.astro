@@ -1,21 +1,11 @@
 ---
 import { Heading, Icon, Section, Spacer, Wrap } from "@/components/ui";
+import type { IconItem } from "./types";
 
 interface Props {
   readonly description: string;
   readonly heading: string;
-  readonly items: {
-    colour: string;
-    icon: {
-      alt: string;
-      height: number;
-      href?: string;
-      url: string;
-      width: number;
-    };
-    id: string;
-    name: string;
-  }[];
+  readonly items: (IconItem & { name: string })[];
 }
 
 const { description, heading, items } = Astro.props;

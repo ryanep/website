@@ -15,8 +15,8 @@ export default defineConfig([
   createConfig({ features: ["testing-library"] }),
   ...astro.configs.recommended,
   {
-    // The header loads an external JavaScript asset, not a TypeScript block.
-    files: ["src/components/common/header.astro"],
+    // Mobile navigation loads an external JavaScript asset, not a TypeScript block.
+    files: ["src/components/common/mobile-navigation.astro"],
     processor: "astro/astro",
   },
   { rules: { "import-x/no-unresolved": ["error", { ignore: ["^astro:"] }] } },
