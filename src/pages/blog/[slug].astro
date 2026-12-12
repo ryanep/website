@@ -4,6 +4,7 @@ import { Image, Markdown } from "@/components/ui";
 import { getBlogPosts } from "@/lib/blog";
 import { t } from "@/lib/translations";
 import { normalizeProtocolRelativeUrl } from "@/lib/url";
+import { person, schemaIds } from "@/lib/schema";
 import type { InferGetStaticPropsType } from "astro";
 
 export const getStaticPaths = async () =>
@@ -14,16 +15,12 @@ export const getStaticPaths = async () =>
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 const { post } = Astro.props;
 const { content, name, publishDate, thumbnail, summary } = post;
-const siteUrl = t("common.siteUrl");
 const image = normalizeProtocolRelativeUrl(thumbnail.url);
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "author": {
-    "@type": "Person",
-    "name": t("home.headingBanner.heading"),
-    "url": siteUrl,
-  },
+  "author": person,
+  "isPartOf": { "@id": schemaIds.website },
   "datePublished": publishDate.toISOString(),
   "description": summary,
   "headline": name,

@@ -13,19 +13,40 @@ import { BaseLayout } from "@/layouts";
 import { t } from "@/lib/translations";
 import { getHomePageData } from "@/lib/contentful/home";
 import { normalizeProtocolRelativeUrl } from "@/lib/url";
+import { person, schemaIds } from "@/lib/schema";
 
 const { blogPosts, isBlogPageEnabled, projects, technology, work } =
   await getHomePageData();
 const image = normalizeProtocolRelativeUrl(t("home.aboutBanner.imageUrl"));
+const siteUrl = t("common.siteUrl");
+const pageUrl = new URL("/", siteUrl).href;
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  "description": t("home.metaDescription"),
-  image,
-  "jobTitle": t("home.headingBanner.description"),
-  "name": t("home.headingBanner.heading"),
-  "sameAs": ["https://github.com/ryanep", "https://linkedin.com/in/ryanep"],
-  "url": t("common.siteUrl"),
+  "@graph": [
+    {
+      "@type": "ProfilePage",
+      "@id": schemaIds.profilePage,
+      "url": pageUrl,
+      "name": t("home.pageTitle"),
+      "description": t("home.metaDescription"),
+      "mainEntity": { "@id": schemaIds.person },
+      "isPartOf": { "@id": schemaIds.website },
+    },
+    {
+      "@type": "WebSite",
+      "@id": schemaIds.website,
+      "url": pageUrl,
+      "name": t("common.siteName"),
+      "publisher": { "@id": schemaIds.person },
+    },
+    {
+      ...person,
+      description: t("home.metaDescription"),
+      image,
+      jobTitle: t("home.headingBanner.description"),
+      sameAs: ["https://github.com/ryanep", "https://linkedin.com/in/ryanep"],
+    },
+  ],
 };
 ---
 
