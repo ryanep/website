@@ -7,7 +7,6 @@ export default defineConfig([
     ignores: [
       "dist/**",
       ".astro/**",
-      "src/lib/contentful/generated/**",
       "src/generated/design-tokens/**",
       ".lighthouseci/**",
       "lighthouse-reports/**",

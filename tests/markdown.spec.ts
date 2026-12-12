@@ -12,3 +12,11 @@ test("markdown headings stay below their containing section", () => {
     "<h3>Title</h3>\n<h4>Detail</h4>\n"
   );
 });
+
+test("markdown images can resolve repository asset paths", () => {
+  expect(
+    renderMarkdown("![Portrait](../assets/me.jpg)", 2, (source) =>
+      source === "../assets/me.jpg" ? "/_astro/me.hash.jpg" : source
+    )
+  ).toBe('<p><img src="/_astro/me.hash.jpg" alt="Portrait"></p>\n');
+});

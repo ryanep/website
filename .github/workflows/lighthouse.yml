@@ -6,30 +6,15 @@ permissions:
 
 jobs:
   lighthouse:
-    if: github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]'
-    name: Lighthouse (same-repository PRs only)
+    name: Lighthouse
     runs-on: ubuntu-22.04
     steps:
-      - env:
-          CONTENTFUL_GRAPHQL_ENDPOINT: ${{ secrets.CONTENTFUL_GRAPHQL_ENDPOINT }}
-        id: contentful
-        name: Check Contentful availability
-        run: |
-          if [ -z "$CONTENTFUL_GRAPHQL_ENDPOINT" ]; then
-            echo "available=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::Skipping Lighthouse: the Contentful build secret is unavailable."
-          else
-            echo "available=true" >> "$GITHUB_OUTPUT"
-          fi
-
-      - if: steps.contentful.outputs.available == 'true'
-        name: Checkout
+      - name: Checkout
         uses: actions/checkout@v5
         with:
           persist-credentials: false
 
-      - if: steps.contentful.outputs.available == 'true'
-        name: Setup Node.js
+      - name: Setup Node.js
         uses: actions/setup-node@v6
         with:
           cache: npm
@@ -37,31 +22,21 @@ jobs:
 
       - env:
           HUSKY: 0
-        if: steps.contentful.outputs.available == 'true'
         name: Install dependencies
         run: npm ci --include=dev --prefer-offline --no-audit --no-fund
 
-      - env:
-          CONTENTFUL_GRAPHQL_ENDPOINT: ${{ secrets.CONTENTFUL_GRAPHQL_ENDPOINT }}
-        if: steps.contentful.outputs.available == 'true'
-        name: Build production site
-        run: |
-          # Codegen and build errors can contain the secret endpoint.
-          npm run codegen >/dev/null 2>&1 || { echo "::error::Contentful code generation failed; inspect locally."; exit 1; }
-          npm run build >/dev/null 2>&1 || { echo "::error::Production build failed; inspect locally."; exit 1; }
+      - name: Build production site
+        run: npm run build
 
       - id: lighthouse
-        if: steps.contentful.outputs.available == 'true'
         name: Run Lighthouse
         run: npm run lighthouse
 
-      - if: steps.contentful.outputs.available == 'true'
-        name: Install Playwright Chromium
+      - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
 
       - env:
           PLAYWRIGHT_SERVE_BUILD: "1"
-        if: steps.contentful.outputs.available == 'true'
         name: Verify rendered website accessibility
         run: npm run test:integration -- --reporter=line
 

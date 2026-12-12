@@ -1,6 +1,5 @@
 import { createHash } from "node:crypto";
 import { optimize } from "svgo";
-import { normalizeProtocolRelativeUrl } from "@/lib/url";
 import type { CustomPlugin } from "svgo";
 
 interface IconSource {
@@ -12,6 +11,11 @@ interface IconSource {
 const svgNamespace = "http://www.w3.org/2000/svg";
 const xlinkNamespace = "http://www.w3.org/1999/xlink";
 const maxSvgSize = 512 * 1024;
+const svgSources = import.meta.glob<string>("../../content/assets/*.svg", {
+  eager: true,
+  import: "default",
+  query: "?raw",
+});
 
 // Only static drawing elements can be imported into the shared document.
 const safeElements = new Set([
@@ -42,24 +46,6 @@ const safeElements = new Set([
 
 const digest = (value: string) =>
   createHash("sha256").update(value).digest("hex").slice(0, 20);
-
-const getSvgUrl = (source: IconSource) => {
-  const normalizedUrl = normalizeProtocolRelativeUrl(source.url);
-  if (!normalizedUrl) return undefined;
-
-  try {
-    const url = new URL(normalizedUrl);
-    if (
-      url.origin === "https://images.ctfassets.net" &&
-      /\.svg$/iv.test(url.pathname)
-    ) {
-      return url.href;
-    }
-  } catch {
-    // Unsupported URLs use the normal image component.
-  }
-  return undefined;
-};
 
 const createSymbolPlugin = (id: string, source: IconSource): CustomPlugin => ({
   name: "safe-icon-symbol",
@@ -118,22 +104,11 @@ const createSymbolPlugin = (id: string, source: IconSource): CustomPlugin => ({
   },
 });
 
-const downloadSymbol = async (url: string, source: IconSource) => {
+const loadSymbol = (url: string, source: IconSource) => {
   try {
-    const response = await fetch(url, {
-      redirect: "error",
-      signal: AbortSignal.timeout(10_000),
-    });
+    const svg = svgSources[`../../content/${url}`];
     if (
-      !response.ok ||
-      response.headers.get("content-type")?.split(";")[0] !== "image/svg+xml" ||
-      Number(response.headers.get("content-length")) > maxSvgSize
-    ) {
-      throw new Error("Expected an SVG response.");
-    }
-
-    const svg = await response.text();
-    if (
+      !svg ||
       Buffer.byteLength(svg) > maxSvgSize ||
       /<!DOCTYPE|<!ENTITY/iv.test(svg)
     ) {
@@ -159,20 +134,16 @@ const downloadSymbol = async (url: string, source: IconSource) => {
   }
 };
 
-export const createIconSprite = async (sources: readonly IconSource[]) => {
+export const createIconSprite = (sources: readonly IconSource[]) => {
   const unique = new Map<string, IconSource>();
   for (const source of sources) {
-    const url = getSvgUrl(source);
-    if (url) unique.set(url, source);
+    if (/\.svg$/iv.test(source.url)) unique.set(source.url, source);
   }
 
-  const symbols = (
-    await Promise.all(
-      [...unique.entries()]
-        .sort(([first], [second]) => first.localeCompare(second))
-        .map(([url, source]) => downloadSymbol(url, source))
-    )
-  ).filter((symbol) => symbol !== undefined);
+  const symbols = [...unique.entries()]
+    .sort(([first], [second]) => first.localeCompare(second))
+    .map(([url, source]) => loadSymbol(url, source))
+    .filter((symbol) => symbol !== undefined);
 
   const svg = `<svg xmlns="${svgNamespace}" xmlns:xlink="${xlinkNamespace}">${symbols.map(({ markup }) => markup).join("")}</svg>`;
   const hash = digest(svg);
@@ -186,7 +157,4 @@ export const createIconSprite = async (sources: readonly IconSource[]) => {
 export const getIconReference = (
   references: ReadonlyMap<string, string>,
   source: IconSource
-) => {
-  const url = getSvgUrl(source);
-  return url ? references.get(url) : undefined;
-};
+) => references.get(source.url);

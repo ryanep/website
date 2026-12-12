@@ -1,5 +1,6 @@
 ---
-import { normalizeProtocolRelativeUrl } from "@/lib/url";
+import { getImage } from "astro:assets";
+import { getContentAsset } from "@/lib/content-assets";
 
 interface Props {
   alt: string;
@@ -19,36 +20,33 @@ const {
   priority = false,
   sizes,
 } = Astro.props;
-const url = normalizeProtocolRelativeUrl(src);
-const contentfulUrl = (size: number) => {
-  if (!url) return undefined;
-  const image = new URL(url);
-  if (
-    image.hostname !== "images.ctfassets.net" ||
-    /\.svg$/iv.test(image.pathname)
-  )
-    return url;
-  image.searchParams.set("w", String(size));
-  image.searchParams.set("fm", "webp");
-  return image.href;
-};
-const optimized =
-  url && width && /^https?:\/\/images\.ctfassets\.net\//v.test(url)
-    ? contentfulUrl(width)
-    : url;
-const responsive =
-  optimized !== url && width
-    ? [width, width * 2, ...(sizes ? [width * 3] : [])]
-        .map((size) => `${contentfulUrl(size)} ${size}w`)
-        .join(", ")
-    : undefined;
+const asset = getContentAsset(src);
+const image =
+  typeof asset === "string"
+    ? undefined
+    : await getImage({
+        src: asset,
+        format: "webp",
+        width,
+        widths: width
+          ? [
+              ...new Set(
+                [width, width * 2, ...(sizes ? [width * 3] : [])].map((size) =>
+                  Math.min(size, asset.width)
+                )
+              ),
+            ]
+          : undefined,
+      });
+const url = typeof asset === "string" ? asset : image?.src;
+const responsive = image?.srcSet.attribute || undefined;
 ---
 
 {url && (
   <img
     alt={alt}
     class={className}
-    src={optimized}
+    src={url}
     width={width}
     height={height}
     srcset={responsive}

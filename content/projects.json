@@ -1,0 +1,62 @@
+[
+  {
+    "id": "7M6rwHWfdAnQPceYQYCVJx",
+    "name": "2FAuth Companion",
+    "description": "Native 2FAuth Companion app for iOS, iPadOS and watchOS.",
+    "url": "https://2fauth.ryanep.com/",
+    "image": {
+      "alt": "2FAuth Companion Icon",
+      "url": "assets/2fauth-companion.svg"
+    }
+  },
+  {
+    "id": "5rRDJvthRdqUydmMvQHDtx",
+    "name": "Dotfiles",
+    "description": "Dotfiles configuration for OS setup and developer tooling.",
+    "url": "https://github.com/ryanep/dotfiles",
+    "image": {
+      "alt": "Dotfiles Logo",
+      "url": "assets/dotfiles.svg"
+    }
+  },
+  {
+    "id": "6R0nyRvz0CXO2WskCBtU7x",
+    "name": "ESLint Config",
+    "description": "ESLint configuration for maintaining project code quality.",
+    "url": "https://github.com/ryanep/eslint-config",
+    "image": {
+      "alt": "ESLint Config Icon",
+      "url": "assets/eslint-config.svg"
+    }
+  },
+  {
+    "id": "11LXHh66PuU57fqV9OPKaV",
+    "name": "Flipwords",
+    "description": "Modern web remake of a classic word puzzle game.",
+    "url": "#",
+    "image": {
+      "alt": "Flipwords",
+      "url": "assets/flipwords.svg"
+    }
+  },
+  {
+    "id": "1q6YmYiGCQRYwHnouac7M1",
+    "name": "Orvibo S20 Provisioner",
+    "description": "Arduino-based Orvibo S20 smart socket provisioner.",
+    "url": "https://github.com/ryanep/orvibo-s20-provisioner",
+    "image": {
+      "alt": "Orvibo S20 Provisioner Icon",
+      "url": "assets/orvibo-s2-provisioner.svg"
+    }
+  },
+  {
+    "id": "oJhNMoF0IrcHK7H1Oo3ML",
+    "name": "Recipe Cards",
+    "description": "Interactive recipe cards for easier recipe following.",
+    "url": "https://github.com/ryanep/recipe-cards",
+    "image": {
+      "alt": "Recipe Cards",
+      "url": "assets/recipe-cards.svg"
+    }
+  }
+]

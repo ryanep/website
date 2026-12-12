@@ -6,7 +6,6 @@
   "scripts": {
     "prebuild": "npm run tokens:build",
     "build": "astro build",
-    "codegen": "graphql-codegen --config codegen.ts",
     "predev": "npm run tokens:build",
     "dev": "astro dev --port 3000",
     "prefavicons": "npm run tokens:build",
@@ -34,12 +33,6 @@
     "@codedependant/semantic-release-docker": "^8.0.0",
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
-    "@graphql-codegen/cli": "^8.0.0",
-    "@graphql-codegen/introspection": "^7.0.0",
-    "@graphql-codegen/schema-ast": "^7.0.0",
-    "@graphql-codegen/typescript": "^7.0.1",
-    "@graphql-codegen/typescript-graphql-request": "^8.0.2",
-    "@graphql-codegen/typescript-operations": "^7.0.4",
     "@lhci/cli": "^0.16.1",
     "@playwright/test": "^1.65.2",
     "@ryanep/eslint-config": "^2.3.1",
@@ -58,12 +51,9 @@
     "@types/markdown-it": "^14.2.0",
     "@types/node": "^24.19.4",
     "astro": "^7.4.14",
-    "dotenv": "^18.0.10",
     "eslint": "^10.16.0",
     "eslint-plugin-astro": "^3.2.3",
     "favicons": "^7.3.1",
-    "graphql": "^16.15.0",
-    "graphql-request": "^7.4.0",
     "husky": "^9.1.7",
     "lint-staged": "^17.7.0",
     "markdown-it": "^15.0.3",
@@ -74,7 +64,6 @@
     "svgo": "^4.1.0",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.15",
-    "typescript": "^6.0.3",
-    "zod": "^4.6.7"
+    "typescript": "^6.0.3"
   }
 }

@@ -12,7 +12,7 @@
   "home.aboutBanner.description": "I'm **Ryan Elliott-Potter**; a full-stack developer based in the United Kingdom. I have an interest in various types of development and technology but am primarily focused on full-stack JavaScript, specifically **Node**, **React** and **TypeScript**.",
   "home.aboutBanner.heading": "About me",
   "home.aboutBanner.imageTitle": "Me",
-  "home.aboutBanner.imageUrl": "//images.ctfassets.net/360neg17xztl/3spxeFSZBvRRDmNiDHT1Xu/87ec3fbfe74e43f13f2ccbc7a502c773/me.jpg",
+  "home.aboutBanner.imageUrl": "assets/me.jpg",
   "home.blogPostBanner.description": "Occasionally I write blog articles. Here are some of my most recent posts.",
   "home.blogPostBanner.heading": "Latest posts",
   "home.contactBanner.buttonTitle": "Get in touch",

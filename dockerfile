@@ -9,14 +9,14 @@ RUN --mount=type=cache,target=/root/.npm \
 
 FROM dependencies AS builder
 
-COPY astro.config.mjs codegen.ts tsconfig.json terrazzo.config.ts ./
+COPY astro.config.mjs tsconfig.json terrazzo.config.ts ./
+COPY content ./content
 COPY design-tokens ./design-tokens
 COPY public ./public
 COPY src ./src
 COPY scripts/compress-assets.mjs ./scripts/
 
-RUN --mount=type=secret,id=contentful_graphql_endpoint,env=CONTENTFUL_GRAPHQL_ENDPOINT,required=true \
-    npm run codegen && npm run build
+RUN npm run build
 
 RUN node scripts/compress-assets.mjs
 

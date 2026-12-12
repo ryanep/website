@@ -11,13 +11,16 @@ import {
 } from "@/components/home";
 import { BaseLayout } from "@/layouts";
 import { t } from "@/lib/translations";
-import { getHomePageData } from "@/lib/contentful/home";
-import { normalizeProtocolRelativeUrl } from "@/lib/url";
+import { getHomePageData } from "@/lib/home";
+import { getContentAssetUrl } from "@/lib/content-assets";
 import { person, schemaIds } from "@/lib/schema";
 
 const { blogPosts, isBlogPageEnabled, projects, technology, work } =
   await getHomePageData();
-const image = normalizeProtocolRelativeUrl(t("home.aboutBanner.imageUrl"));
+const image = new URL(
+  getContentAssetUrl(t("home.aboutBanner.imageUrl")),
+  Astro.site
+).href;
 const siteUrl = t("common.siteUrl");
 const pageUrl = new URL("/", siteUrl).href;
 const jsonLd = {
