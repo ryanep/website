@@ -13,7 +13,7 @@ import { BaseLayout } from "@/layouts";
 import { t } from "@/lib/translations";
 import { getHomePageData } from "@/lib/contentful/home";
 import { normalizeProtocolRelativeUrl } from "@/lib/url";
-import { schemaIds } from "@/lib/schema";
+import { person, schemaIds } from "@/lib/schema";
 
 const { blogPosts, isBlogPageEnabled, projects, technology, work } =
   await getHomePageData();
@@ -40,14 +40,11 @@ const jsonLd = {
       "publisher": { "@id": schemaIds.person },
     },
     {
-      "@type": "Person",
-      "@id": schemaIds.person,
-      "description": t("home.metaDescription"),
+      ...person,
+      description: t("home.metaDescription"),
       image,
-      "jobTitle": t("home.headingBanner.description"),
-      "name": t("home.headingBanner.heading"),
-      "sameAs": ["https://github.com/ryanep", "https://linkedin.com/in/ryanep"],
-      "url": siteUrl,
+      jobTitle: t("home.headingBanner.description"),
+      sameAs: ["https://github.com/ryanep", "https://linkedin.com/in/ryanep"],
     },
   ],
 };

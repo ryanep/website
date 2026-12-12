@@ -1,16 +1,17 @@
 /* eslint-disable testing-library/prefer-screen-queries */
-import { expect, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
+
+const readJsonLd = async (page: Page) => {
+  const script = page.locator('head script[type="application/ld+json"]');
+  return JSON.parse((await script.textContent()) ?? "");
+};
 
 test("the home page identifies the profile, website and person in JSON-LD", async ({
   page,
 }) => {
   await page.goto("/");
 
-  const jsonLd = JSON.parse(
-    (await page
-      .locator('head script[type="application/ld+json"]')
-      .textContent()) ?? ""
-  );
+  const jsonLd = await readJsonLd(page);
 
   expect(jsonLd).toMatchObject({
     "@context": "https://schema.org",
@@ -53,14 +54,10 @@ test("a blog posting references the same person and website in JSON-LD", async (
 }) => {
   await page.goto("/blog/");
   const post = page.locator("main article a").first();
-  test.skip((await post.count()) === 0, "No published blog posts");
+  await expect(post, "Expected a published blog post").toBeVisible();
   await post.click();
 
-  const jsonLd = JSON.parse(
-    (await page
-      .locator('head script[type="application/ld+json"]')
-      .textContent()) ?? ""
-  );
+  const jsonLd = await readJsonLd(page);
 
   expect(jsonLd).toMatchObject({
     "@context": "https://schema.org",
