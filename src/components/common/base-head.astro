@@ -1,19 +1,12 @@
 ---
 import { browserThemeColors } from "@/lib/design-tokens";
 import { t } from "@/lib/translations";
-import { normalizeProtocolRelativeUrl } from "@/lib/url";
+import { resolveMetadata, type MetadataProps } from "@/lib/metadata";
 
-interface Props {
-  title: string;
-  description?: string;
-  image?: string;
-  imageAlt?: string;
-  article?: boolean;
-  noindex?: boolean;
-}
-const { title, description, image, imageAlt, article, noindex } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site);
-const imageUrl = normalizeProtocolRelativeUrl(image);
+type Props = MetadataProps;
+const { title, description, article, noindex } = Astro.props;
+const { canonical, image, imageAlt, publishedTime, twitterCard } =
+  await resolveMetadata(Astro.props, Astro.url, Astro.site);
 ---
 
 <meta charset="utf-8" />
@@ -46,9 +39,17 @@ const imageUrl = normalizeProtocolRelativeUrl(image);
 <meta property="og:type" content={article ? "article" : "website"} />
 <meta property="og:locale" content="en_GB" />
 <meta property="og:site_name" content={t("common.siteName")} />
-{imageUrl && <meta property="og:image" content={imageUrl} />}
-{imageUrl && <meta property="og:image:alt" content={imageAlt ?? title} />}
-<meta name="twitter:card" content="summary" />
+{publishedTime && (
+  <meta property="article:published_time" content={publishedTime} />
+)}
+<meta name="twitter:card" content={twitterCard} />
 <meta name="twitter:title" content={title} />
 {description && <meta name="twitter:description" content={description} />}
-{imageUrl && <meta name="twitter:image" content={imageUrl} />}
+{image && (
+  <>
+    <meta property="og:image" content={image} />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:image" content={image} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+  </>
+)}

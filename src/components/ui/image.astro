@@ -1,56 +1,25 @@
 ---
-import { getImage } from "astro:assets";
-import { getContentAsset } from "@/lib/content-assets";
+import { resolveImage, type ImageSource } from "@/lib/image";
 
-interface Props {
+interface Props extends ImageSource {
   alt: string;
   class?: string;
   height?: number;
-  width?: number;
-  src: string;
   priority?: boolean;
-  sizes?: string;
 }
-const {
-  alt,
-  class: className,
-  height,
-  width,
-  src,
-  priority = false,
-  sizes,
-} = Astro.props;
-const asset = getContentAsset(src);
-const image =
-  typeof asset === "string"
-    ? undefined
-    : await getImage({
-        src: asset,
-        format: "webp",
-        width,
-        widths: width
-          ? [
-              ...new Set(
-                [width, width * 2, ...(sizes ? [width * 3] : [])].map((size) =>
-                  Math.min(size, asset.width)
-                )
-              ),
-            ]
-          : undefined,
-      });
-const url = typeof asset === "string" ? asset : image?.src;
-const responsive = image?.srcSet.attribute || undefined;
+const { alt, class: className, height, width, priority } = Astro.props;
+const { src, srcset, sizes } = await resolveImage(Astro.props);
 ---
 
-{url && (
+{src && (
   <img
     alt={alt}
     class={className}
-    src={url}
+    src={src}
     width={width}
     height={height}
-    srcset={responsive}
-    sizes={responsive ? (sizes ?? `${width}px`) : undefined}
+    srcset={srcset}
+    sizes={sizes}
     loading={priority ? "eager" : "lazy"}
     fetchpriority={priority ? "high" : undefined}
     decoding="async"

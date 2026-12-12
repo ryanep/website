@@ -1,21 +1,14 @@
 ---
 import { BlogPostCard } from "@/components/blog";
 import { Heading, Section, Spacer, Wrap } from "@/components/ui";
+import type { ComponentProps } from "astro/types";
+
+type Post = Omit<ComponentProps<typeof BlogPostCard>, "headingLevel">;
 
 interface Props {
   readonly description: string;
   readonly heading: string;
-  readonly posts: {
-    id: string;
-    name: string;
-    slug: string;
-    summary: string;
-    thumbnail: {
-      alt: string;
-      url: string;
-    };
-    url: string;
-  }[];
+  readonly posts: Post[];
   readonly viewAllText: string;
 }
 

@@ -33,9 +33,10 @@ const readTime = Math.ceil(content.trim().split(/\s+/v).length / 200);
 <ContentLayout
   title={name}
   description={summary}
-  image={image}
+  image={thumbnail.url}
   imageAlt={thumbnail.alt}
   article
+  publishDate={publishDate}
   jsonLd={jsonLd}
 >
   <main class="mx-auto max-w-3xl" id="main" tabindex="-1">
