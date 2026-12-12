@@ -159,7 +159,7 @@
     "colour": "#2eae33",
     "icon": {
       "alt": "Playwright Logo",
-      "url": "assets/playwright-colour-2.svg",
+      "url": "assets/playwright.svg",
       "width": 87,
       "height": 66
     }
@@ -170,7 +170,7 @@
     "colour": "#336791",
     "icon": {
       "alt": "PostgreSQL Logo",
-      "url": "assets/postgres-logo.svg",
+      "url": "assets/postgres.svg",
       "width": 216,
       "height": 216
     }
@@ -192,7 +192,7 @@
     "colour": "#ff4154",
     "icon": {
       "alt": "React Query Logo",
-      "url": "assets/Untitled__Copy_-cropped.svg",
+      "url": "assets/react-query.svg",
       "width": 196,
       "height": 174
     }

@@ -74,7 +74,7 @@
     "endDate": "2023-07-28T00:00:00.000Z",
     "icon": {
       "alt": "Avion Logo",
-      "url": "assets/avion-logo.svg",
+      "url": "assets/avion.svg",
       "width": 19,
       "height": 19
     }
@@ -90,7 +90,7 @@
     "endDate": "2023-09-29T00:00:00.000Z",
     "icon": {
       "alt": "RS Logo",
-      "url": "assets/rs-logo.svg",
+      "url": "assets/rs.svg",
       "width": 401,
       "height": 285
     }
@@ -138,7 +138,7 @@
     "endDate": "2020-04-01T00:00:00.000Z",
     "icon": {
       "alt": "Eurostar Logo",
-      "url": "assets/eurostar-logo.svg",
+      "url": "assets/eurostar.svg",
       "width": 260,
       "height": 260
     }
@@ -154,7 +154,7 @@
     "endDate": "2019-03-31T00:00:00.000Z",
     "icon": {
       "alt": "RS Logo",
-      "url": "assets/rs-logo.svg",
+      "url": "assets/rs.svg",
       "width": 401,
       "height": 285
     }
@@ -170,7 +170,7 @@
     "endDate": "2018-01-26T00:00:00.000Z",
     "icon": {
       "alt": "Compare The Market Logo",
-      "url": "assets/ctm-logo.svg",
+      "url": "assets/ctm.svg",
       "width": 264,
       "height": 199
     }
@@ -186,7 +186,7 @@
     "endDate": "2017-10-16T00:00:00.000Z",
     "icon": {
       "alt": "MMT Digital Logo",
-      "url": "assets/mmt-logo.svg",
+      "url": "assets/mmt.svg",
       "width": 196,
       "height": 126
     }
@@ -202,7 +202,7 @@
     "endDate": "2014-05-31T00:00:00.000Z",
     "icon": {
       "alt": "in.house.media Logo",
-      "url": "assets/ihm-logo.svg",
+      "url": "assets/ihm.svg",
       "width": 256,
       "height": 256
     }
@@ -218,7 +218,7 @@
     "endDate": "2014-01-01T00:00:00.000Z",
     "icon": {
       "alt": "Raffenday Logo",
-      "url": "assets/raffenday-logo.svg",
+      "url": "assets/raffenday.svg",
       "width": 268,
       "height": 279
     }
