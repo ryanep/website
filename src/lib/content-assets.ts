@@ -23,3 +23,10 @@ export const getContentAssetUrl = (path: string): string => {
   const asset = getContentAsset(path);
   return typeof asset === "string" ? asset : asset.src;
 };
+
+export const resolveMarkdownImage = (src: string) =>
+  src.startsWith("../assets/")
+    ? getContentAssetUrl(src.slice(3))
+    : src.startsWith("assets/")
+      ? getContentAssetUrl(src)
+      : src;
